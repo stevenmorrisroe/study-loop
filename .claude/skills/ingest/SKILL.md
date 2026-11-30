@@ -24,6 +24,7 @@ If a configured connector is missing from this session, skip that input and say 
 - PDF: read it with the Read tool, up to 20 pages at a time, all pages.
 - PowerPoint or Word (`.pptx`, `.docx`): `python3 scripts/extract.py FILE` prints the text slide by slide.
 - Google Docs or Slides: read the text through the Drive connector.
+- Plain text or Markdown notes: read them directly; cite by heading instead of slide.
 - Images of slides or handwritten notes: read them directly.
 - Audio, video or a file over 300 pages: skip it and say so; ask him for slides or a transcript.
 

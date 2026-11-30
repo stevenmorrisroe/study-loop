@@ -28,6 +28,8 @@ import urllib.parse
 import urllib.request
 
 MAX_DOWNLOAD = 100 * 1024 * 1024
+MAX_JSON = 20 * 1024 * 1024
+MAX_DOWNLOAD_SECONDS = 15 * 60
 MAX_PAGES = 500
 MAX_RETRIES = 3
 MAX_RETRY_WAIT = 60
@@ -69,11 +71,33 @@ def next_link(header):
     """The rel="next" URL from a Link header, or None."""
     if not header:
         return None
-    for m in re.finditer(r"<([^>]*)>\s*((?:;\s*[^,;]+)*)", header):
+    for m in re.finditer(r"<([^<>]*)>\s*((?:;\s*[^,;]+)*)", header):
         rels = re.findall(r'rel\s*=\s*"?([^";,]+)"?', m.group(2))
         if any("next" in r.split() for r in rels):
             return m.group(1)
     return None
+
+
+class SafeRedirect(urllib.request.HTTPRedirectHandler):
+    """Follow at most five redirects, only to https (or local http in tests).
+
+    With same_origin_only set, a redirect may not leave the Canvas host at all:
+    API calls have no reason to, and a hostile response must not be able to
+    point the client at another address.
+    """
+
+    max_redirections = 5
+
+    def __init__(self, same_origin_only):
+        self.same_origin_only = same_origin_only
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        p = urllib.parse.urlsplit(newurl)
+        if not (p.scheme == "https" or (p.scheme == "http" and (p.hostname or "") in LOCAL_HOSTS)):
+            raise CanvasError("refusing a redirect to a %s address" % (p.scheme or "non-https"))
+        if self.same_origin_only and not same_origin(newurl, req.full_url):
+            raise CanvasError("refusing a redirect away from the Canvas host")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 class Client(object):
@@ -82,8 +106,9 @@ class Client(object):
         self.token = token or None
         self.sleep = sleep
 
-    def _request(self, url, auth=True):
+    def _request(self, url, auth=True, same_origin_only=True):
         """Open url with retries on rate limiting. Returns an open response."""
+        opener = urllib.request.build_opener(SafeRedirect(same_origin_only))
         attempt = 0
         while True:
             req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
@@ -91,7 +116,7 @@ class Client(object):
                 # Unredirected: a redirect to another host (file storage) never carries the token.
                 req.add_unredirected_header("Authorization", "Bearer " + self.token)
             try:
-                return urllib.request.urlopen(req, timeout=TIMEOUT)
+                return opener.open(req, timeout=TIMEOUT)
             except urllib.error.HTTPError as e:
                 body = b""
                 try:
@@ -140,8 +165,10 @@ class Client(object):
         if not same_origin(url, self.base):
             raise CanvasError("refusing to send a request to %s: it is not the Canvas host" % urllib.parse.urlsplit(url).netloc)
         with self._request(url) as resp:
-            raw = resp.read()
+            raw = resp.read(MAX_JSON + 1)
             link = resp.headers.get("Link")
+        if len(raw) > MAX_JSON:
+            raise CanvasError("Canvas sent a response that is too large (over %d MB)" % (MAX_JSON // (1024 * 1024)))
         try:
             data = json.loads(raw.decode("utf-8")) if raw else None
         except ValueError:
@@ -280,11 +307,14 @@ def cmd_download(c, args):
     fd, tmp = tempfile.mkstemp(prefix=".canvas-", suffix=".part", dir=out_dir)
     try:
         with os.fdopen(fd, "wb") as f:
-            with c._request(src, auth=same_origin(src, c.base)) as resp:
+            deadline = time.monotonic() + MAX_DOWNLOAD_SECONDS
+            with c._request(src, auth=same_origin(src, c.base), same_origin_only=False) as resp:
                 while True:
                     chunk = resp.read(1024 * 1024)
                     if not chunk:
                         break
+                    if time.monotonic() > deadline:
+                        raise CanvasError("file %s took over %d minutes; download stopped" % (args.file_id, MAX_DOWNLOAD_SECONDS // 60))
                     total += len(chunk)
                     if total > MAX_DOWNLOAD:
                         raise CanvasError("file %s is over the %d MB cap; download stopped" % (args.file_id, MAX_DOWNLOAD // (1024 * 1024)))

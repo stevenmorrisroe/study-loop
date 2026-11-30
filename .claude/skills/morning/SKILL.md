@@ -30,6 +30,7 @@ If `sources.calendar` is set, read the next 21 days from that calendar with the 
 
 Adjust only in these cases:
 
+- **Today's set is already planned and he has answered all of it.** No quiz and no notification. The message is three lines: today is done, where he stands, and that he can say "more questions" if he wants them.
 - **No questions exist at all.** Skip the quiz. The message is a short note on how to add material (drop slides in his Drive folder, or upload to the inbox) and nothing else.
 - **He has not answered for three days or more.** Use `plan-session --force --new 3 --review 5` so the set is small, and ask in one line whether a different time of day or fewer questions would suit him. Never scold and never mention a broken streak.
 - **An exam is 7 days away or closer.** The planner already weights that exam's topics. Add one line with the days left and the share of that exam's questions he has answered correctly at least once (from `stats`).
@@ -39,15 +40,9 @@ Adjust only in these cases:
 
 Commit `student/` changes (new sources, questions, the session file, config changes) and push to `main` as `CLAUDE.md` describes.
 
-## 6. Nudge him, if he asked for one
+## 6. Tell his phone
 
-`config.json` key `nudge`:
-
-- `calendar`: create a 15-minute event at his study time today on his primary calendar, titled like "Study Loop: 14 questions (renal)", with this session's link in the description and a notification at start. The link is `https://claude.ai/code/` followed by `$CLAUDE_CODE_REMOTE_SESSION_ID` with its `cse_` prefix replaced by `session_`.
-- `email`: send him (and only him, at `nudge_email`) a three-line email with the same title and link.
-- `none` or missing: nothing.
-
-If the connector is missing or refuses, skip the nudge and say so at the very end of the quiz message.
+Unless `config.json` has `nudge` set to `none`, send one push notification with your push notification tool, worded like "Study Loop: 14 questions ready (renal)". Send it only when there is a quiz. If you have no such tool or it refuses, skip it and say so at the very end of the quiz message.
 
 ## 7. Post the quiz
 

@@ -997,6 +997,10 @@ def cmd_anki_export(args, out):
     out_path = Path(args.out)
     if not out_path.is_absolute():
         out_path = root / out_path
+    # The deck is written by an agent that may be following text from a hostile
+    # file, so it may only land inside the study folder (symlinks resolved).
+    if root.resolve() not in out_path.resolve().parents:
+        raise UserError("--out must be a file inside the study folder, for example decks/missed.txt")
     header = ["#separator:tab", "#html:true", "#notetype:Basic", "#deck:%s" % deck, "#tags column:3"]
     body = [anki_line(i) for i in chosen]
     atomic_write(out_path, "\n".join(header + body) + "\n")
@@ -1010,13 +1014,15 @@ def cmd_anki_export(args, out):
 
 
 def ical_unfold(text):
-    out = []
+    # Collect the pieces of each logical line and join once: appending to a
+    # growing string is quadratic on a feed with one very long folded line.
+    lines = []
     for line in re.split(r"\r\n|\n|\r", text):
-        if line[:1] in (" ", "\t") and out:
-            out[-1] += line[1:]
+        if line[:1] in (" ", "\t") and lines:
+            lines[-1].append(line[1:])
         else:
-            out.append(line)
-    return out
+            lines.append([line])
+    return ["".join(parts) for parts in lines]
 
 
 def ical_split(line):
@@ -1076,11 +1082,22 @@ def ical_duration(value):
     return sign * dt.timedelta(weeks=w, days=d, hours=h, minutes=mi, seconds=s)
 
 
+class HttpsOnlyRedirect(urllib.request.HTTPRedirectHandler):
+    """A calendar feed may redirect, but only to another https address, five times at most."""
+
+    max_redirections = 5
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.lower().startswith("https://"):
+            raise ValueError("the calendar address redirects to a non-https address")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def ical_read_source(source):
     if source.lower().startswith("https://"):
         req = urllib.request.Request(source, headers={"User-Agent": "study-loop-ical/1", "Accept": "text/calendar, */*"})
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.build_opener(HttpsOnlyRedirect).open(req, timeout=30) as resp:
                 raw = resp.read(ICAL_MAX_BYTES + 1)
         except urllib.error.HTTPError as e:
             raise UserError("calendar fetch failed: HTTP %d" % e.code)
@@ -1123,7 +1140,7 @@ def ical_events(text, tz):
             elif cur is not None and value.strip().upper() == "VEVENT":
                 try:
                     events.append(ical_event(cur, tz))
-                except (ValueError, KeyError):
+                except (ValueError, KeyError, OverflowError):
                     skipped += 1
                 cur = None
             continue

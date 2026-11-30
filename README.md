@@ -20,7 +20,7 @@ Every morning Claude reads the lectures you gave it, writes questions from them 
    Read SETUP.md and set me up.
    ```
 
-Claude asks about your year, your exams and when you want your quiz, gives you a first one on the spot if you have a lecture to hand, and sets its own schedule. From then on a new session appears each morning in the Claude app under **Code**.
+Claude asks about your year, your exams and when you want your quiz, gives you a first one on the spot if you have a lecture to hand, and sets its own schedule. From then on a new session called "Quiz" and the date appears each morning in the Claude app under **Code**, and your phone gets a notification if the app is allowed to send them.
 
 ## Day to day
 
@@ -33,7 +33,8 @@ Claude asks about your year, your exams and when you want your quiz, gives you a
 - Questions come only from the material you give it, and each one cites its slide. It is a study aid, not a clinical reference.
 - Keep your copy private. Your lecture files belong to your school; they are here for your own study.
 - Never put real patient details into it.
-- The scheduled runs use your normal Claude usage. Two short runs a day at most.
+- The scheduled runs use your normal Claude usage: one short run a day and one on Sundays.
+- Setup leaves a session called "Study Loop scheduler" in your list. It is what starts each morning's quiz. Leave it there.
 - Pulling lectures straight from Canvas is optional and depends on your school; see [docs/canvas.md](docs/canvas.md).
 
 ## How it works

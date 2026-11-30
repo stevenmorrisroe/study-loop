@@ -22,13 +22,23 @@ If `student/profile.md` does not exist, he has not been set up: follow `.claude/
 - He replies to a quiz with answers, in any form: follow `grade`.
 - He says he added material, or asks for questions on something new: follow `ingest`, then quiz him on it.
 - He asks to be taught or to have something explained: teach from his own sources first (cite the lecture and slide), then general medical knowledge, and say which is which. Finish with two or three questions that check the explanation landed, and add them with `add-items` so they come back later.
-- He asks to change anything about the system (time of day, number of questions, style, exam dates): change `student/config.json` or `student/profile.md`, update the schedule if the time changed, and tell him what you changed.
+- He asks to change anything about the system (time of day, number of questions, style, exam dates): change `student/config.json` or `student/profile.md`, and tell him what you changed. If the time of day changed, also change the scheduled task: `update_trigger` with the task id stored in `config.json` under `schedules` and a new `cron_expression` in the same `CRON_TZ=` form. If this session has no such tool, tell him to change the time at claude.ai/code/routines.
 
 ## Rules for state
 
-1. Before reading or writing anything under `student/`, run `git pull --rebase origin main`. Run it again just before you push.
-2. Record through `scripts/study.py` only. It computes when each question is next due; do not work that out yourself.
-3. After any change under `student/` or `inbox/`, commit the named paths and push to `main`, not to a `claude/` branch. The next run starts from `main` and sees nothing else. If the push to `main` is refused, push to `claude/state` and say so in the first line of your reply, because the next run will be missing this session's work.
+1. At the start of a session, before reading anything under `student/`, run `git pull --rebase origin main`.
+2. Record through `scripts/study.py` only. It computes when each question is next due; do not work that out yourself. Run `python3 scripts/study.py <command> --help` before using a command for the first time in a session.
+3. Save after any change under `student/` or `inbox/`, with these five commands in this order. The order matters: a pull refuses to run while changes are uncommitted.
+
+   ```
+   git add <the paths you changed>
+   git commit -m "<what happened, in plain words>"
+   git pull --rebase origin main
+   git push origin HEAD:main
+   git push origin HEAD
+   ```
+
+   The fourth command is the one that counts: the next run starts from `main` and sees nothing else. The fifth saves this session's own working branch as well, which a cloud session otherwise asks for after every reply; on `main` it does nothing. If the push to `main` is refused, push to `claude/state` and say so in the first line of your reply, because the next run will be missing this session's work.
 4. Keep commits small and described in plain words ("Graded 12 answers for 2026-12-01").
 
 ## Rules for content

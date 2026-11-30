@@ -38,7 +38,6 @@ Name at most three. Each needs evidence: the questions and his own wrong answers
 - Exams in the next 21 days: for each, days left, share of its questions seen, share last answered right. If the share seen is under 60% with less than 10 days to go, raise `daily_new` in `config.json` so every question is seen at least 3 days before the exam, to a ceiling of 25, and say so. Put it back after the exam.
 - No exam near: leave `daily_new` alone unless he has answered fewer than half of the week's questions, in which case lower it by a third (floor 5) and say so.
 - Lectures on the calendar next week that have no material yet: list them, so he knows what to drop in.
-- Check the schedule time: if his clocks changed and the daily run now lands an hour off the study time in `config.json`, update the schedule with your scheduling tool if you have one; otherwise say so in the report.
 
 ## 5. Write the report
 
@@ -69,6 +68,8 @@ Plain statements, his own numbers, no cheering.
 ## 6. Save and post
 
 Commit everything new under `student/` and push to `main` as `CLAUDE.md` describes.
+
+Unless `config.json` has `nudge` set to `none`, send one push notification with your push notification tool: "Study Loop: your weekly review is ready". Skip it without comment if you have no such tool.
 
 Final message, and nothing after it:
 

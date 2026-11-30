@@ -25,7 +25,7 @@ Say in two sentences what this is: every morning a short quiz built from his own
 4. How many questions a day he will really do. Offer 8, 12 or 20; default 12.
 5. Question style. Offer: mostly recall, an even mix, or mostly board-style cases. Default by year: first and second year before boards get an even mix; clerkship years get mostly cases.
 6. Whether he uses Anki, so missed questions can come to him as a deck each week.
-7. How he wants to be told the quiz is ready: a calendar event with a phone alert, an email, or nothing (he opens the app himself).
+7. Whether he wants a notification on his phone when the quiz is ready. It comes from the Claude app, so he needs the app installed, signed in and allowed to send notifications. Default yes.
 8. Anything about how he learns that a tutor should know. One free answer; skip is fine.
 
 ## 3. Connect his material
@@ -34,17 +34,17 @@ Explain that questions come only from what he gives it. Offer the inputs in this
 
 **Google Drive folder (recommended).** Check whether you have a Google Drive connector in this session.
 - If you do: ask him to make a folder in Drive named **Study Loop** and drop this week's lecture slides into it. Find it with the connector and store its id as `sources.drive_folder_id`.
-- If you don't: tell him to open claude.ai/customize/connectors, press **Connect** next to Google Drive (and Google Calendar and Gmail if he chose those nudges), then come back and start a new session saying "continue setup". Meanwhile carry on with the inbox so he gets a quiz today.
+- If you don't: tell him to open claude.ai/customize/connectors, press **Connect** next to Google Drive (and Google Calendar if he wants exams picked up from his school calendar), then come back and start a new session saying "continue setup". Meanwhile carry on with the inbox so he gets a quiz today.
 
 **Upload here.** He can add files without Drive: on github.com, in this repository, open the `inbox` folder, press **Add file**, then **Upload files**, drag the slides in and press **Commit changes**. Mention it once as the fallback.
 
-**School calendar.** If he chose the calendar connector or wants exams picked up automatically: in Canvas, open **Calendar**, press **Calendar Feed** at the bottom of the right-hand sidebar and copy the link; in Google Calendar press **+** beside "Other calendars", choose **From URL**, paste and press **Add calendar**. Store the calendar's name as `sources.calendar`. Google refreshes these feeds about once a day.
+**School calendar.** If he wants exams picked up automatically: in Canvas, open **Calendar**, press **Calendar Feed** at the bottom of the right-hand sidebar and copy the link; in Google Calendar press **+** beside "Other calendars", choose **From URL**, paste and press **Add calendar**. Store the calendar's name as `sources.calendar`. Google refreshes these feeds about once a day.
 
 **Canvas, direct (optional, later).** Only if he asks for lectures to be pulled without him moving files. It takes about five minutes of clicking, his school may have switched it off, and the token must be renewed every month. Follow `docs/canvas.md` with him. Do not start this in the first session unless he asks.
 
 ## 4. Write his files
 
-- `student/config.json`: keep what `init` wrote and set `timezone`, `daily_new` (about 60% of his daily number), `daily_review_cap` (his daily number), `study_time` (`"06:30"`), `exams` (each with `id`, `name`, `date`, `topics`), `nudge` (`calendar`, `email` or `none`), `nudge_email` if email, and `sources`.
+- `student/config.json`: keep what `init` wrote and set `timezone`, `daily_new` (about 60% of his daily number), `daily_review_cap` (his daily number), `study_time` (`"06:30"`), `exams` (each with `id`, `name`, `date`, `topics`), `nudge` (`push` or `none`), and `sources`.
 - `student/profile.md`:
 
 ```markdown
@@ -67,22 +67,50 @@ If he has put material in Drive or the inbox, follow `.claude/skills/ingest/SKIL
 
 ## 6. Create the schedules
 
-Create two scheduled cloud tasks on this repository with your scheduling tool (the `schedule` skill or the `RemoteTrigger` tool). For both: this repository as the only source, the same cloud environment this session runs in, model `claude-sonnet-5-5`, and his connected connectors left on.
+A scheduled task made from inside a session cannot open a repository by itself: a task that starts a fresh session each time starts it empty, with no repository and no way to attach one. So the tasks wake one small session, the scheduler, and the scheduler starts each run as a new session with this repository attached. The tools are the `mcp__claude-code-remote__*` tools every cloud session has.
 
-| Name | When (his local time) | Prompt |
+**Ask him first.** These are new things on his Claude account, and the permission check refuses to create them on a file's say-so; it needs his. Say: "To have your quiz arrive by itself I need to create one small helper session and two scheduled tasks on your Claude account: a daily quiz at <time> and a weekly review on Sundays. Shall I?" Wait for his yes, then make the three pieces in this order.
+
+**1. The scheduler session.** Call `create_session` with only these values, and keep the session id it returns:
+
+- `title`: `Study Loop scheduler (leave this here)`
+- `model`: `sonnet`
+- `prompt`: `You are the Study Loop scheduler. Scheduled messages will arrive in this session, each telling you to start one run. Do exactly what each message says and nothing more. Reply now with the single word: ready.`
+
+**2. Two scheduled tasks.** Call `create_trigger` for each, with `persistent_session_id` set to the scheduler's session id and `initiation` set to `human_request`. Pass nothing else beyond `name`, `cron_expression` and `prompt`: these tasks do not take connectors or notification settings.
+
+| `name` | `cron_expression` | Run prompt |
 |---|---|---|
-| Study Loop: daily quiz | every day, 15 minutes before `study_time` | the text of `routines/daily.md` |
-| Study Loop: weekly review | Sundays at 5:00 pm | the text of `routines/weekly.md` |
+| Study Loop: daily quiz | `CRON_TZ=<his time zone> <minute> <hour> * * *`, 15 minutes before `study_time` | the whole text of `routines/daily.md` |
+| Study Loop: weekly review | `CRON_TZ=<his time zone> 50 16 * * 0` (Sundays, 4:50 pm) | the whole text of `routines/weekly.md` |
 
-Schedules are stored in UTC: convert from his time zone, and tell him the local time you set. Store the two schedule ids and the UTC expressions in `config.json` under `schedules`.
+The `prompt` of each task is this message, with the three blanks filled in and the run prompt pasted in whole. Write it so it stands alone; the scheduler will have forgotten everything else by the time it fires.
 
-If you have no scheduling tool in this session, do not improvise one. Give him this instead, with each prompt in a copy block: open claude.ai/code/routines, press **New task**, paste the prompt, choose this repository, pick the time, press **Create**. Twice.
+```
+Scheduled Study Loop run. Nobody is watching, so do not ask anything.
+Call create_session once, with exactly these values:
+- source_url: https://github.com/<owner>/<repository>
+- outcome_branch: main
+- model: sonnet
+- title: "<Quiz or Weekly review> " and today's date in <his time zone>, like "Quiz Tue 1 Dec"
+- prompt: the text between the two lines of dashes below, unchanged
+Then reply "Started." and stop. If the call fails, send a push notification that says "Study Loop could not start today's run" with the reason, reply with the reason, and stop.
+-----
+<the run prompt>
+-----
+```
+
+**3. Prove it before you tell him it works.** Call `fire_trigger` on the daily task. Within about two minutes `list_sessions` must show a new session whose title starts with "Quiz", and `get_session` on it must show this repository as its source. Then read that session's events (`list_events`) until its turn has ended: its last message must be a quiz, or a note that today's questions are already answered. Do not wait for a new commit; a run that had nothing new to save makes none. If no session appears, read the scheduler session's latest events, fix what they report and fire once more. A task that was created but never seen to produce that message is not set up.
+
+Store the scheduler's session id, the two task ids and their cron expressions in `config.json` under `schedules`, and save.
+
+If this session has no `create_session` or `create_trigger` tool, do not improvise. Give him this instead, with each of the two run prompts in a copy block: open claude.ai/code/routines, press **New task**, paste the prompt, choose this repository, pick the time, press **Create**. Twice. A task made on that page gets the repository directly and needs no scheduler.
 
 ## 7. Hand over
 
 Tell him, in five short lines:
 
-1. When the first quiz arrives and where to find it (the Claude app, Code tab, a new session each morning).
+1. Where quizzes appear: the Claude app, Code tab, a new session each morning titled "Quiz" and the date. The one you just started as the proof is there now; he can answer it or leave it. The session called "Study Loop scheduler" is what starts them, so he should leave it alone and not delete it.
 2. How to answer: reply in that session, in any form.
 3. How to add material: drop slides into the Study Loop folder.
 4. He can say things like "fewer questions", "move it to 7 am", "explain this lecture", "I have an exam on the 18th" in any session here and it will adjust.

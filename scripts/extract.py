@@ -50,11 +50,15 @@ def _xml(archive, name):
         data = handle.read(MAX_PART_BYTES + 1)
     if len(data) > MAX_PART_BYTES:
         raise ExtractError("refusing part %s: too large" % name)
+    # Office XML is UTF-8. A UTF-16 or UTF-32 part would hide "<!DOCTYPE" from the
+    # byte check below while expat still expanded its entities, so refuse those.
+    if b"\x00" in data or data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        raise ExtractError("refusing part %s: not UTF-8" % name)
     if b"<!DOCTYPE" in data or b"<!ENTITY" in data:
         raise ExtractError("refusing part %s: contains a DOCTYPE" % name)
     try:
         return ET.fromstring(data)
-    except ET.ParseError as exc:
+    except (ET.ParseError, ValueError) as exc:
         raise ExtractError("cannot parse part %s: %s" % (name, exc))
 
 

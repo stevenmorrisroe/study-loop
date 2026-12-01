@@ -30,7 +30,7 @@ If `sources.calendar` is set, read the next 21 days from that calendar with the 
 
 Adjust only in these cases:
 
-- **Today's set is already planned and he has answered all of it.** No quiz and no notification. The message is three lines: today is done, where he stands, and that he can say "more questions" if he wants them.
+- **Today's set is already planned and he has answered all of it.** No quiz and no notification. The message is three lines: today is done, where he stands, and that he can say "more questions" if he wants them. Say nothing about the run itself (notifications, saving, what you checked).
 - **No questions exist at all.** Skip the quiz. The message is a short note on how to add material (drop slides in his Drive folder, or upload to the inbox) and nothing else.
 - **He has not answered for three days or more.** Use `plan-session --force --new 3 --review 5` so the set is small, and ask in one line whether a different time of day or fewer questions would suit him. Never scold and never mention a broken streak.
 - **An exam is 7 days away or closer.** The planner already weights that exam's topics. Add one line with the days left and the share of that exam's questions he has answered correctly at least once (from `stats`).

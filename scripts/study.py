@@ -1058,6 +1058,10 @@ def cmd_anki_export(args, out):
         raise UserError("--deck must not be empty")
     out_path = Path(args.out)
     if not out_path.is_absolute():
+        # A relative path is under the study folder already; one that names the folder again
+        # ("student/decks/x.txt") would land in student/student/decks.
+        if len(out_path.parts) > 1 and out_path.parts[0] == root.name and not (root / root.name).exists():
+            raise UserError("--out is relative to the study folder: use %s" % Path(*out_path.parts[1:]).as_posix())
         out_path = root / out_path
     # The deck is written by an agent that may be following text from a hostile
     # file, so it may only land inside the study folder (symlinks resolved).

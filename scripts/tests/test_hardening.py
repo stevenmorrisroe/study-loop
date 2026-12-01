@@ -157,6 +157,15 @@ class AnkiOutPath(StateCase):
         rc, _, err = self.study("anki-export", "--out", "decks/all.txt", "--only", "all")
         self.assertEqual(rc, 0, err)
 
+    def test_a_path_that_repeats_the_study_folder_is_refused(self):
+        # "student/decks/x.txt" under the root would land in student/student/decks.
+        self.add_source()
+        self.add_items([recall("What is GFR?")])
+        rc, _, err = self.study("anki-export", "--out", "student/decks/all.txt", "--only", "all")
+        self.assertEqual(rc, 1)
+        self.assertIn("decks/all.txt", err)
+        self.assertFalse(os.path.exists(self.path("student")))
+
 
 class InboxNames(StateCase):
     """File names in the inbox come from course sites and uploads; none may reach a shell as written."""

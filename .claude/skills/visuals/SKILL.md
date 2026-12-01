@@ -39,7 +39,7 @@ It prints every field with its limit, the rules the builder enforces and a minim
 
 ## 3. Write the data from the sources
 
-Read the relevant files in `student/sources/*.md` and write `student/visuals/<date>-<slug>.json` (date as YYYY-MM-DD, slug a few lowercase words, e.g. `2026-12-06-nephron-diuretics`).
+Read the relevant files in `student/sources/*.md` and write `student/visuals/<date>-<slug>.json` (date as YYYY-MM-DD, slug a few lowercase words, e.g. `2026-12-06-nephron-diuretics`). The first page needs the folder made: `mkdir -p student/visuals`.
 
 - **Every fact cites its source** in the notes file's own form, e.g. `"Renal 03, slide 14"`. A fact cites itself or sits inside a station, node or row that does; `schema` lists which. The builder refuses uncited facts.
 - **Invent nothing.** Every station, node, row, fact, drug and quiz answer comes from the sources. No dose, lab cutoff or percentage that is not in them. If a part has nothing in the sources, leave it out; the nephron model still draws the whole tubule and marks only the stations you give.

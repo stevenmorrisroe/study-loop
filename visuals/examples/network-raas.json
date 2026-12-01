@@ -1,0 +1,51 @@
+{
+  "title": "Renin-angiotensin system",
+  "summary": "From angiotensinogen to aldosterone and its effects, with the drugs that block each step. Tap a part to see what feeds it and what it leads to.",
+  "nodes": [
+    {"id": "agt", "label": "Angiotensinogen", "group": "Peptide", "detail": "Made by the liver and always present in plasma; renin's substrate.", "cite": "Renal 05, slide 3"},
+    {"id": "renin", "label": "Renin", "group": "Enzyme", "detail": "Released by juxtaglomerular cells. This is the rate-limiting step.", "facts": [
+      {"label": "Released when", "text": "Renal perfusion pressure falls, sympathetic beta-1 activity rises, or the macula densa senses less NaCl.", "cite": "Renal 05, slide 5"}
+    ], "cite": "Renal 05, slide 4"},
+    {"id": "ang1", "label": "Angiotensin I", "group": "Peptide", "detail": "An inactive decapeptide.", "cite": "Renal 05, slide 3"},
+    {"id": "ace", "label": "ACE", "group": "Enzyme", "detail": "Angiotensin-converting enzyme, mostly on pulmonary endothelium. It also breaks down bradykinin.", "cite": "Renal 05, slide 6"},
+    {"id": "ang2", "label": "Angiotensin II", "group": "Peptide", "detail": "The active hormone of the system.", "cite": "Renal 05, slide 7"},
+    {"id": "at1", "label": "AT1 receptor", "group": "Receptor", "detail": "Mediates the effects of angiotensin II on vessels, adrenal, kidney and brain.", "cite": "Renal 05, slide 7"},
+    {"id": "aldo", "label": "Aldosterone", "group": "Peptide", "detail": "A steroid from the adrenal zona glomerulosa.", "cite": "Renal 05, slide 8"},
+    {"id": "vaso", "label": "Arteriolar constriction", "role": "outcome", "group": "Effect", "detail": "Raises systemic vascular resistance and blood pressure.", "cite": "Renal 05, slide 7"},
+    {"id": "eff", "label": "Efferent constriction", "role": "outcome", "group": "Effect", "detail": "Keeps glomerular pressure and filtration up when perfusion falls.", "cite": "Renal 05, slide 7"},
+    {"id": "adh", "label": "ADH release, thirst", "role": "outcome", "group": "Effect", "detail": "Angiotensin II acts on the hypothalamus.", "cite": "Renal 05, slide 7"},
+    {"id": "na", "label": "Na kept, K lost", "role": "outcome", "group": "Effect", "detail": "In collecting duct principal cells aldosterone increases ENaC and ROMK activity and Na-K ATPase.", "cite": "Renal 05, slide 8"},
+    {"id": "bk", "label": "Bradykinin", "group": "Peptide", "detail": "A vasodilator peptide broken down by ACE.", "cite": "Renal 05, slide 6"},
+    {"id": "frag", "label": "Inactive fragments", "role": "outcome", "group": "Effect", "detail": "What ACE leaves of bradykinin.", "cite": "Renal 05, slide 6"},
+    {"id": "cough", "label": "Dry cough, angioedema", "role": "outcome", "group": "Effect", "detail": "When ACE is blocked, bradykinin builds up. This is why ARBs are used when ACE inhibitors cause cough.", "cite": "Renal 05, slide 10"},
+    {"id": "aliskiren", "label": "Aliskiren", "role": "drug", "detail": "Direct renin inhibitor.", "cite": "Renal 05, slide 9"},
+    {"id": "acei", "label": "ACE inhibitors", "role": "drug", "detail": "Lisinopril, enalapril. Block ACE, so angiotensin II falls and bradykinin rises.", "cite": "Renal 05, slide 9"},
+    {"id": "arb", "label": "ARBs", "role": "drug", "detail": "Losartan, valsartan. Block the AT1 receptor; bradykinin is not affected.", "cite": "Renal 05, slide 9"},
+    {"id": "spiro", "label": "Spironolactone", "role": "drug", "detail": "Blocks the mineralocorticoid receptor, so sodium is lost and potassium kept.", "cite": "Renal 05, slide 11"}
+  ],
+  "links": [
+    {"from": "agt", "to": "ang1", "type": "converts", "note": "cleaved by renin"},
+    {"from": "renin", "to": "ang1", "type": "activates", "note": "cleaves angiotensinogen"},
+    {"from": "ang1", "to": "ang2", "type": "converts", "note": "cleaved by ACE"},
+    {"from": "ace", "to": "ang2", "type": "activates", "note": "converts angiotensin I"},
+    {"from": "ace", "to": "frag", "type": "activates", "note": "breaks down bradykinin"},
+    {"from": "bk", "to": "frag", "type": "converts"},
+    {"from": "bk", "to": "cough", "type": "activates", "note": "when it builds up"},
+    {"from": "ang2", "to": "at1", "type": "activates"},
+    {"from": "at1", "to": "aldo", "type": "activates", "note": "adrenal zona glomerulosa"},
+    {"from": "at1", "to": "vaso", "type": "branches"},
+    {"from": "at1", "to": "eff", "type": "branches"},
+    {"from": "at1", "to": "adh", "type": "branches"},
+    {"from": "aldo", "to": "na", "type": "activates", "note": "collecting duct principal cells"},
+    {"from": "aliskiren", "to": "renin", "type": "inhibits"},
+    {"from": "acei", "to": "ace", "type": "inhibits"},
+    {"from": "arb", "to": "at1", "type": "inhibits"},
+    {"from": "spiro", "to": "na", "type": "inhibits", "note": "blocks the mineralocorticoid receptor"}
+  ],
+  "quiz": [
+    {"prompt": "Which step is blocked by the drug that does not cause cough?", "answer": "at1", "explanation": "ARBs block the AT1 receptor and leave ACE, and so bradykinin breakdown, alone.", "cite": "Renal 05, slide 9"},
+    {"prompt": "What is the rate-limiting step?", "answer": "renin", "explanation": "Renin release sets how much angiotensin I is made.", "cite": "Renal 05, slide 4"},
+    {"prompt": "What builds up under an ACE inhibitor and causes cough?", "answer": "bk", "explanation": "ACE also breaks down bradykinin; blocking it lets bradykinin accumulate.", "cite": "Renal 05, slide 10"}
+  ],
+  "sources": ["Renal 05: Renin-angiotensin-aldosterone system"]
+}

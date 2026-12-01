@@ -1,0 +1,21 @@
+{
+  "title": "Three diuretic classes",
+  "summary": "Loop, thiazide and potassium-sparing diuretics side by side. Switch to Cover and recall, say each cell out loud, then tap to check.",
+  "columns": [
+    {"label": "Loop", "note": "furosemide, bumetanide"},
+    {"label": "Thiazide", "note": "hydrochlorothiazide, chlorthalidone"},
+    {"label": "Potassium-sparing", "note": "spironolactone, amiloride"}
+  ],
+  "rows": [
+    {"label": "Site", "cells": ["Thick ascending limb", "Distal convoluted tubule", "Collecting duct"], "cite": "Renal 03, slide 12"},
+    {"label": "Target", "cells": ["Na-K-2Cl cotransporter (NKCC2)", "Na-Cl cotransporter (NCC)", {"text": "Aldosterone receptor (spironolactone) or ENaC (amiloride)", "cite": "Renal 03, slide 20"}], "cite": "Renal 03, slide 14"},
+    {"label": "Strength", "cells": ["Strong", "Moderate", "Weak on its own"], "cite": "Renal 03, slide 12"},
+    {"label": "Blood potassium", "cells": ["Falls", "Falls", "Rises"], "cite": "Renal 03, slide 22"},
+    {"label": "Urine calcium", "cells": ["Rises", "Falls", "Little change"], "cite": "Renal 03, slide 17"},
+    {"label": "Acid-base", "cells": ["Metabolic alkalosis", "Metabolic alkalosis", "Metabolic acidosis"], "cite": "Renal 03, slide 23"},
+    {"label": "Main uses", "cells": ["Edema in heart failure, nephrotic syndrome or cirrhosis; hypercalcemia", "Hypertension; calcium stones; nephrogenic diabetes insipidus", "Hyperaldosteronism; heart failure; added to keep potassium up"], "cite": "Renal 03, slide 24"},
+    {"label": "Watch for", "cells": ["Ototoxicity, hypovolemia, hypokalemia", "Hyponatremia, hyperglycemia, hyperuricemia, hypercalcemia", "Hyperkalemia; gynecomastia with spironolactone"], "cite": "Renal 03, slide 25"}
+  ],
+  "key": {"text": "Calcium separates loop from thiazide: loops lose it, thiazides keep it. Potassium separates both from potassium-sparing drugs.", "cite": "Renal 03, slide 17"},
+  "sources": ["Renal 03: Diuretics"]
+}

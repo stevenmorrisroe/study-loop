@@ -1,0 +1,117 @@
+{
+  "title": "Week of 30 November",
+  "summary": "Your week in numbers, the two patterns behind most misses, and the questions to try again. Made-up numbers for an example student.",
+  "period": "Week of 2026-11-30",
+  "sections": [
+    {
+      "type": "numbers",
+      "items": [
+        {"label": "Answered", "value": "61 of 84", "detail": "on 5 of 7 days"},
+        {"label": "Right", "value": "72%", "detail": "last week 64%", "trend": "up"},
+        {"label": "Renal right", "value": "59%", "detail": "last week 48%", "trend": "up"},
+        {"label": "Acid-base right", "value": "50%", "detail": "last week 55%", "trend": "down"}
+      ]
+    },
+    {
+      "type": "fixes",
+      "title": "What to fix",
+      "items": [
+        {
+          "title": "Loop vs thiazide diuretics",
+          "evidence": "Missed 4 of 5 questions that turn on the nephron site or the effect on calcium. Mechanism questions on each drug alone were right.",
+          "answers": [
+            {"question": "A patient with recurrent calcium stones starts a diuretic that lowers urine calcium. Where does it act?", "gave": "Thick ascending limb", "correct": "Distal convoluted tubule", "cite": "Renal 03, slide 17"},
+            {"question": "Which diuretic class is used to treat hypercalcemia?", "gave": "Thiazides", "correct": "Loop diuretics", "cite": "Renal 03, slide 24"}
+          ],
+          "cite": "Renal 03"
+        },
+        {
+          "title": "Two-step acid-base vignettes",
+          "evidence": "Single facts right (7 of 8); vignettes that need the primary disorder and then the compensation wrong (5 of 7).",
+          "answers": [
+            {"question": "pH 7.30, PaCO2 30 mm Hg, HCO3 15 mEq/L. What is the disorder?", "gave": "Respiratory alkalosis", "correct": "Metabolic acidosis with respiratory compensation", "cite": "Renal 04, slide 9"}
+          ],
+          "cite": "Renal 04"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Loop or thiazide",
+      "columns": [
+        {"label": "Loop", "note": "furosemide"},
+        {"label": "Thiazide", "note": "hydrochlorothiazide"}
+      ],
+      "rows": [
+        {"label": "Site", "cells": ["Thick ascending limb", "Distal convoluted tubule"], "cite": "Renal 03, slide 12"},
+        {"label": "Transporter", "cells": ["NKCC2", "NCC"], "cite": "Renal 03, slide 14"},
+        {"label": "Urine calcium", "cells": ["Rises", "Falls"], "cite": "Renal 03, slide 17"},
+        {"label": "Used for", "cells": ["Hypercalcemia, edema", "Calcium stones, hypertension"], "cite": "Renal 03, slide 24"}
+      ],
+      "key": {"text": "Loops lose calcium, thiazides keep it.", "cite": "Renal 03, slide 17"}
+    },
+    {
+      "type": "steps",
+      "title": "Every blood gas, in this order",
+      "intro": "Use this on every acid-base vignette before you read the options.",
+      "steps": [
+        {"text": "Look at the pH: acidemia or alkalemia.", "cite": "Renal 04, slide 4"},
+        {"text": "Find the primary disorder: does the PaCO2 or the HCO3 explain the direction of the pH?", "cite": "Renal 04, slide 5"},
+        {"text": "Check compensation. In metabolic acidosis, expected PaCO2 = 1.5 x HCO3 + 8, plus or minus 2 (Winters' formula).", "cite": "Renal 04, slide 7"},
+        {"text": "In metabolic acidosis, work out the anion gap: Na - (Cl + HCO3).", "cite": "Renal 04, slide 10"}
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Worked example",
+      "case": "A 24-year-old with type 1 diabetes: pH 7.21, PaCO2 24 mm Hg, HCO3 10 mEq/L, Na 138, Cl 100.",
+      "steps": [
+        {"text": "pH 7.21: acidemia."},
+        {"text": "HCO3 is low and explains the acidemia: a primary metabolic acidosis."},
+        {"text": "Winters: 1.5 x 10 + 8 = 23, so 21 to 25 is expected. PaCO2 24 fits: compensated, no second disorder."},
+        {"text": "Anion gap: 138 - (100 + 10) = 28, which is raised."}
+      ],
+      "answer": "Anion gap metabolic acidosis with appropriate respiratory compensation, as in diabetic ketoacidosis.",
+      "cite": "Renal 04, slides 7-12"
+    },
+    {
+      "type": "bars",
+      "title": "Percent right by topic",
+      "suffix": "%",
+      "items": [
+        {"label": "Renal", "value": 59, "previous": 48, "note": "22 answered"},
+        {"label": "Acid-base", "value": 50, "previous": 55, "note": "12 answered"},
+        {"label": "Cardio", "value": 93, "previous": 85, "note": "15 answered"},
+        {"label": "Pharmacology", "value": 92, "previous": 70, "note": "12 answered"}
+      ]
+    },
+    {
+      "type": "exams",
+      "title": "Exams",
+      "items": [
+        {"name": "Renal block exam", "date": "2026-12-12", "seen": 64, "right": 48, "note": "New questions go up to 18 a day until then."},
+        {"name": "Cardio quiz", "date": "2026-12-19", "seen": 41, "right": 70}
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "Questions you missed",
+      "items": [
+        {"front": "A patient with recurrent calcium stones starts a diuretic that lowers urine calcium. Where does it act?", "back": "Distal convoluted tubule", "explanation": "Thiazides block NCC there and increase calcium reabsorption.", "gave": "Thick ascending limb", "cite": "Renal 03, slide 17"},
+        {"front": "Which diuretic class is used to treat hypercalcemia?", "back": "Loop diuretics", "explanation": "Blocking NKCC2 removes the voltage that drives calcium reabsorption, so more is lost in the urine.", "gave": "Thiazides", "cite": "Renal 03, slide 24"},
+        {"front": "pH 7.30, PaCO2 30 mm Hg, HCO3 15 mEq/L. What is the disorder?", "back": "Metabolic acidosis with respiratory compensation", "explanation": "Low HCO3 explains the low pH; Winters gives 28.5 to 32.5, and 30 fits.", "gave": "Respiratory alkalosis", "cite": "Renal 04, slide 9"},
+        {"front": "Which potassium-sparing drug can cause gynecomastia?", "back": "Spironolactone", "explanation": "It also blocks androgen receptors; eplerenone does much less of this.", "gave": "Amiloride", "cite": "Renal 03, slide 25"}
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Next week",
+      "items": [
+        {"text": "New questions per day rise from 12 to 18 until the renal exam."},
+        {"text": "Six new questions on loop vs thiazide, asked from different angles."},
+        {"text": "No material yet for Renal 06 (acid-base II) or Renal 07 (potassium). Drop the slides in when you have them."}
+      ]
+    }
+  ],
+  "sources": ["Renal 03: Diuretics", "Renal 04: Acid-base"]
+}

@@ -1,0 +1,103 @@
+{
+  "title": "Where diuretics act",
+  "summary": "The nephron from glomerulus to collecting duct: what each segment moves, the transporter that does it, and the drugs that act there.",
+  "shape": "nephron",
+  "stations": [
+    {
+      "id": "glom",
+      "label": "Glomerulus",
+      "segment": "glomerulus",
+      "role": "Filtration",
+      "detail": "Plasma is filtered across the capillary wall, the basement membrane and the podocyte slits into Bowman's space. Cells and most protein stay in the blood.",
+      "cite": "Renal 01, slide 6",
+      "facts": [
+        {"label": "Filters", "text": "Water, electrolytes, glucose, amino acids and other small solutes; not cells, and almost no albumin.", "cite": "Renal 01, slide 8"},
+        {"label": "Driven by", "text": "Hydrostatic pressure in the glomerular capillaries, opposed by pressure in Bowman's space and by plasma oncotic pressure.", "cite": "Renal 01, slide 11"}
+      ],
+      "drugs": [
+        {"name": "NSAIDs", "action": "Block the prostaglandins that keep the afferent arteriole open, so filtration can fall.", "cite": "Renal 01, slide 15"},
+        {"name": "ACE inhibitors", "action": "Remove angiotensin II tone on the efferent arteriole, which lowers glomerular pressure.", "cite": "Renal 01, slide 15"}
+      ]
+    },
+    {
+      "id": "pct",
+      "label": "Proximal tubule",
+      "segment": "proximal-tubule",
+      "role": "Bulk reabsorption",
+      "facts": [
+        {"label": "Reabsorbs", "text": "About two thirds of filtered sodium and water, nearly all filtered glucose and amino acids, and most bicarbonate.", "cite": "Renal 02, slide 4"},
+        {"label": "Transporters", "text": "Na-H exchanger (NHE3) and SGLT2 on the luminal side; Na-K ATPase on the basolateral side.", "cite": "Renal 02, slide 6"},
+        {"label": "Secretes", "text": "Organic acids and bases, including many drugs.", "cite": "Renal 02, slide 9"}
+      ],
+      "drugs": [
+        {"name": "Acetazolamide", "action": "Inhibits carbonic anhydrase, so bicarbonate is lost in the urine.", "cite": "Renal 03, slide 5"},
+        {"name": "SGLT2 inhibitors", "action": "Block glucose and sodium reabsorption, causing glycosuria.", "cite": "Renal 03, slide 7"}
+      ]
+    },
+    {
+      "id": "tdl",
+      "label": "Thin descending limb",
+      "segment": "descending-limb",
+      "role": "Water leaves, solutes stay",
+      "facts": [
+        {"label": "Permeable to", "text": "Water (aquaporin-1), far less to solutes. Fluid concentrates as it descends into the hypertonic medulla.", "cite": "Renal 02, slide 12"}
+      ],
+      "drugs": [
+        {"name": "Mannitol", "action": "Filtered but not reabsorbed; holds water in the proximal tubule and descending limb by osmosis.", "cite": "Renal 03, slide 9"}
+      ]
+    },
+    {
+      "id": "tal",
+      "label": "Thick ascending limb",
+      "segment": "thick-ascending-limb",
+      "role": "Diluting segment",
+      "facts": [
+        {"label": "Transporter", "text": "Na-K-2Cl cotransporter (NKCC2) on the luminal side.", "cite": "Renal 03, slide 14"},
+        {"label": "Water", "text": "Impermeable to water, so the fluid leaving it is dilute.", "cite": "Renal 02, slide 14"},
+        {"label": "Calcium and magnesium", "text": "A lumen-positive voltage drives their reabsorption between the cells.", "cite": "Renal 03, slide 15"}
+      ],
+      "drugs": [
+        {"name": "Loop diuretics", "action": "Furosemide and bumetanide block NKCC2. Strong diuresis; more calcium and magnesium are lost in the urine.", "cite": "Renal 03, slide 14"}
+      ]
+    },
+    {
+      "id": "dct",
+      "label": "Distal convoluted tubule",
+      "segment": "distal-tubule",
+      "role": "Fine-tunes sodium and calcium",
+      "facts": [
+        {"label": "Transporter", "text": "Na-Cl cotransporter (NCC) on the luminal side.", "cite": "Renal 03, slide 16"},
+        {"label": "Calcium", "text": "Reabsorbed here under parathyroid hormone.", "cite": "Renal 02, slide 17"}
+      ],
+      "drugs": [
+        {"name": "Thiazides", "action": "Block NCC. Urine calcium falls, which is why they help prevent calcium stones.", "cite": "Renal 03, slide 17"}
+      ]
+    },
+    {
+      "id": "cd",
+      "label": "Collecting duct",
+      "segment": "collecting-duct",
+      "role": "Final say on water and potassium",
+      "facts": [
+        {"label": "Principal cells", "text": "ENaC reabsorbs sodium and ROMK secretes potassium. Aldosterone increases both.", "cite": "Renal 02, slide 20"},
+        {"label": "Water", "text": "ADH acts on V2 receptors to insert aquaporin-2.", "cite": "Renal 02, slide 22"},
+        {"label": "Intercalated cells", "text": "Alpha cells secrete acid; beta cells secrete bicarbonate.", "cite": "Renal 02, slide 23"}
+      ],
+      "drugs": [
+        {"name": "Amiloride, triamterene", "action": "Block ENaC. Potassium is kept.", "cite": "Renal 03, slide 20"},
+        {"name": "Spironolactone, eplerenone", "action": "Block the aldosterone receptor. Potassium is kept.", "cite": "Renal 03, slide 21"}
+      ]
+    }
+  ],
+  "quiz": [
+    {"prompt": "Where does furosemide act?", "answer": "tal", "explanation": "Loop diuretics block NKCC2 in the thick ascending limb.", "cite": "Renal 03, slide 14"},
+    {"prompt": "Where does acetazolamide act?", "answer": "pct", "explanation": "Carbonic anhydrase drives bicarbonate reabsorption in the proximal tubule; blocking it loses bicarbonate.", "cite": "Renal 03, slide 5"},
+    {"prompt": "Where do thiazides act?", "answer": "dct", "explanation": "Thiazides block NCC in the distal convoluted tubule.", "cite": "Renal 03, slide 16"},
+    {"prompt": "Which segment lets water out but keeps solutes in?", "answer": "tdl", "explanation": "The thin descending limb has aquaporin-1 and little solute permeability, so the fluid concentrates.", "cite": "Renal 02, slide 12"},
+    {"prompt": "Which segment is impermeable to water and dilutes the fluid?", "answer": "tal", "explanation": "The thick ascending limb pumps out NaCl without water, so the fluid leaving it is dilute.", "cite": "Renal 02, slide 14"},
+    {"prompt": "Where does spironolactone act?", "answer": "cd", "explanation": "It blocks the aldosterone receptor in collecting duct principal cells, so sodium reabsorption and potassium secretion fall.", "cite": "Renal 03, slide 21"},
+    {"prompt": "Where are about two thirds of filtered sodium and water reabsorbed?", "answer": "pct", "explanation": "The proximal tubule reabsorbs about two thirds, together with nearly all filtered glucose.", "cite": "Renal 02, slide 4"},
+    {"prompt": "Where can NSAIDs reduce filtration?", "answer": "glom", "explanation": "Without prostaglandins the afferent arteriole narrows and glomerular pressure falls.", "cite": "Renal 01, slide 15"}
+  ],
+  "sources": ["Renal 01: Glomerular filtration", "Renal 02: Tubular transport", "Renal 03: Diuretics"]
+}

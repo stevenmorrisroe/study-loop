@@ -62,7 +62,7 @@ If you have a tool for publishing a private page (an artifact):
 
 1. Load the `artifact-design` skill first; its page contract is the one the built page already meets. If the tool asks for a quickstart first, use the plain-page route (intent `other`): the page is already built.
 2. Publish the built `.html` file unchanged. Keep it private, the default: the material belongs to the student's school. Give it one plain icon word (`diagram` for pathway and network, `table` for compare, `notes` for sheet) and the page's summary as its description.
-3. To update a page that already has a link (`python3 scripts/visual.py list`), publish the rebuilt file to that same link.
+3. To update a page that already has a link (`python3 scripts/visual.py list`), read that link with the publishing tool first, then publish the rebuilt file to the same link. A session that has not read the live page is refused; if the tool still refuses and shows you only your own change as the difference, publish the same file again.
 
 Without such a tool:
 

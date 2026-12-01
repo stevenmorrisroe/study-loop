@@ -1,0 +1,89 @@
+{
+  "title": "Cardiac conduction",
+  "summary": "The route of each heartbeat from the SA node to the ventricular wall, and the drugs that slow it at each step.",
+  "accent": "plum",
+  "shape": "curve",
+  "stations": [
+    {
+      "id": "sa",
+      "label": "SA node",
+      "role": "Pacemaker",
+      "detail": "Sets the normal heart rate because its cells depolarise on their own faster than any other tissue.",
+      "cite": "Cardio 04, slide 6",
+      "facts": [
+        {"label": "Upstroke", "text": "Calcium current (L-type), not fast sodium channels.", "cite": "Cardio 04, slide 7"},
+        {"label": "Rate set by", "text": "The slope of phase 4: sympathetic tone steepens it, vagal tone flattens it.", "cite": "Cardio 04, slide 9"}
+      ],
+      "drugs": [
+        {"name": "Beta blockers", "action": "Flatten phase 4 and slow the rate.", "cite": "Cardio 06, slide 4"}
+      ]
+    },
+    {
+      "id": "atria",
+      "label": "Atrial muscle",
+      "role": "Spreads the impulse",
+      "facts": [
+        {"label": "On the ECG", "text": "Atrial depolarisation is the P wave.", "cite": "Cardio 04, slide 12"}
+      ]
+    },
+    {
+      "id": "av",
+      "label": "AV node",
+      "role": "The delay",
+      "detail": "The slowest conduction in the heart. The delay lets the ventricles fill before they contract.",
+      "cite": "Cardio 04, slide 13",
+      "facts": [
+        {"label": "On the ECG", "text": "Most of the PR interval.", "cite": "Cardio 04, slide 13"}
+      ],
+      "drugs": [
+        {"name": "Adenosine", "action": "Briefly blocks AV conduction; used to stop re-entrant supraventricular tachycardia.", "cite": "Cardio 06, slide 11"},
+        {"name": "Verapamil, diltiazem", "action": "Block L-type calcium channels and slow AV conduction.", "cite": "Cardio 06, slide 9"},
+        {"name": "Digoxin", "action": "Increases vagal tone at the AV node.", "cite": "Cardio 06, slide 12"}
+      ]
+    },
+    {
+      "id": "his",
+      "label": "Bundle of His",
+      "role": "Only path to the ventricles",
+      "facts": [
+        {"label": "Why it matters", "text": "Normally the only electrical connection between atria and ventricles.", "cite": "Cardio 04, slide 14"}
+      ]
+    },
+    {
+      "id": "branches",
+      "label": "Bundle branches",
+      "role": "Left and right",
+      "facts": [
+        {"label": "On the ECG", "text": "A block in either branch widens the QRS complex.", "cite": "Cardio 04, slide 16"}
+      ]
+    },
+    {
+      "id": "purkinje",
+      "label": "Purkinje fibres",
+      "role": "Fastest conduction",
+      "facts": [
+        {"label": "Speed", "text": "Fastest conduction in the heart, so the ventricles contract nearly together.", "cite": "Cardio 04, slide 17"}
+      ]
+    },
+    {
+      "id": "ventricle",
+      "label": "Ventricular muscle",
+      "role": "Contraction",
+      "facts": [
+        {"label": "On the ECG", "text": "Depolarisation is the QRS complex; repolarisation is the T wave.", "cite": "Cardio 04, slide 18"},
+        {"label": "Upstroke", "text": "Fast sodium channels (phase 0).", "cite": "Cardio 04, slide 6"}
+      ],
+      "drugs": [
+        {"name": "Class I antiarrhythmics", "action": "Block sodium channels and slow phase 0.", "cite": "Cardio 06, slide 6"},
+        {"name": "Class III antiarrhythmics", "action": "Block potassium channels, prolonging repolarisation and the QT interval.", "cite": "Cardio 06, slide 8"}
+      ]
+    }
+  ],
+  "quiz": [
+    {"prompt": "Where does adenosine act to stop a re-entrant SVT?", "answer": "av", "explanation": "Adenosine briefly blocks the AV node, breaking a circuit that runs through it.", "cite": "Cardio 06, slide 11"},
+    {"prompt": "Which part sets the normal heart rate?", "answer": "sa", "explanation": "SA node cells reach threshold fastest, so they lead.", "cite": "Cardio 04, slide 7"},
+    {"prompt": "Where is conduction fastest?", "answer": "purkinje", "explanation": "Purkinje fibres conduct fastest, so the ventricles contract together.", "cite": "Cardio 04, slide 17"},
+    {"prompt": "Most of the PR interval is delay where?", "answer": "av", "explanation": "The AV node conducts slowest; that delay is most of the PR interval.", "cite": "Cardio 04, slide 13"}
+  ],
+  "sources": ["Cardio 04: Cardiac electrophysiology", "Cardio 06: Antiarrhythmics"]
+}

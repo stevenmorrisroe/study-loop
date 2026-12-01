@@ -34,7 +34,7 @@ Write the results to a temporary JSON file as a list of `{"item_id", "grade", "n
 
 1. The score in one line ("8 of 12").
 2. Each miss, in question order: the right answer, why it is right, and why his answer was tempting but wrong, in two to four sentences, with the lecture and slide. No lecture on questions he got right; one clause at most if his reasoning was shaky.
-3. If two or more misses share a cause, say so plainly and teach that one idea properly: a short comparison table or a three-line rule he can reuse.
+3. If two or more misses share a cause, say so plainly and teach that one idea properly: a short comparison table or a three-line rule he can reuse. When that idea is a place on a route, a step in a cascade or a set of look-alikes (where each diuretic acts, which factor activates which, loop against thiazide), also make him a page he can explore and test himself on: follow `.claude/skills/visuals/SKILL.md` and put its link right after the explanation. If a page on that idea already exists (`python3 scripts/visual.py list`), link that one instead of making another.
 4. One line on when the missed ones return (the script printed their next due dates).
 
 Then stop. No closing question, no offer of more unless an exam is within 7 days, in which case offer five more on the weakest topic.
@@ -51,3 +51,4 @@ Commit and push these too.
 
 - `explain N` before answering counts as `again` for that question; teach it, then record it.
 - `explain N` after grading: teach from his source first, then wider context, and end with one quick check question. Record nothing extra for the check unless you add it as a new question.
+- "Show me", "draw it", "can I see this": follow `.claude/skills/visuals/SKILL.md`.

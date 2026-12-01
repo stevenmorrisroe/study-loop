@@ -2,7 +2,7 @@
 
 A study system for medical students that runs on your Claude subscription.
 
-Every morning Claude reads the lectures you gave it, writes questions from them and leaves a short quiz waiting for you. You answer from your phone. It grades you, teaches what you missed and brings each question back just before you would forget it. Every Sunday it tells you where your weak spots are, writes a one-page review sheet for the worst one and makes an Anki deck of what you missed.
+Every morning Claude reads the lectures you gave it, writes questions from them and leaves a short quiz waiting for you. You answer from your phone. It grades you, teaches what you missed and brings each question back just before you would forget it. Every Sunday it tells you where your weak spots are and gives you a review page to explore, with a 3D model or a self-test table for the thing you keep missing, plus an Anki deck of what you got wrong.
 
 ## What you need
 
@@ -26,6 +26,7 @@ Claude asks about your year, your exams and when you want your quiz, asks where 
 
 - **Answer the quiz** by replying in that morning's session, in any form: `1 C, 2 thick ascending limb, 3 skip`.
 - **Lectures arrive** by the routes you set up: a Drive folder or Canvas is checked every morning by itself; a site with no direct route (Blackboard, Brightspace, Moodle) is fetched by a collector that runs in your own browser. You can always upload a file to the `inbox` folder here.
+- **Ask to see it**: "show me where each diuretic acts", "draw the coagulation cascade", "make me a table of nephritic against nephrotic". You get a private page you can rotate, tap and test yourself on, built from your own lectures.
 - **Change anything** by saying it in any session: "fewer questions", "move it to 7 am", "I have a renal exam on the 18th", "explain yesterday's lecture".
 
 ## Good to know

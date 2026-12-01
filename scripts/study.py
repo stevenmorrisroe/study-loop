@@ -535,6 +535,67 @@ def cmd_seen_source(args, out):
     return 1
 
 
+def safe_file_name(name):
+    """Reduce a file name from a course site or an upload to letters, digits, dot, dash and underscore.
+
+    Inbox names end up in commands and in git, so nothing that a shell reads specially may survive.
+    """
+    name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii")
+    stem, dot, ext = name.rpartition(".")
+    if not dot or not stem:
+        stem, ext = name, ""
+    stem = re.sub(r"[^A-Za-z0-9_]+", "-", stem).strip("-_")[:100].strip("-_") or "file"
+    ext = re.sub(r"[^A-Za-z0-9]", "", ext)[:10].lower()
+    return stem + ("." + ext if ext else "")
+
+
+def file_sha256(path):
+    h = hashlib.sha256()
+    with open(str(path), "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def cmd_inbox(args, out):
+    root = need_root(args)
+    inbox = Path(args.inbox) if args.inbox else root.parent / "inbox"
+    if not inbox.is_dir():
+        raise UserError("no inbox folder at %s" % inbox)
+    sources = load_sources(root)
+    by_sha = dict((s.get("sha256"), s.get("id")) for s in sources if s.get("sha256"))
+    by_origin = dict((s.get("origin"), s.get("id")) for s in sources)
+    rows = []
+    for p in sorted(inbox.iterdir(), key=lambda q: q.name):
+        if p.name.startswith(".") or p.name == "README.md" or p.is_symlink() or not p.is_file():
+            continue
+        safe = safe_file_name(p.name)
+        renamed = safe != p.name
+        if renamed:
+            stem, dot, ext = safe.rpartition(".")
+            if not dot:
+                stem, ext = safe, ""
+            target, n = inbox / safe, 2
+            while target.exists() or target.is_symlink():
+                target = inbox / ("%s-%d%s" % (stem, n, "." + ext if ext else ""))
+                n += 1
+            os.rename(str(p), str(target))
+            p = target
+        sha = file_sha256(p)
+        rows.append({
+            "name": p.name,
+            "renamed": renamed,
+            "sha256": sha,
+            "size": p.stat().st_size,
+            "seen": by_sha.get(sha) or by_origin.get("inbox:" + p.name),
+        })
+    text = "\n".join(
+        "%s  %s  %s" % (r["name"], r["sha256"], "seen as " + r["seen"] if r["seen"] else "new") for r in rows
+    )
+    out.emit(rows, text or "the inbox is empty")
+    return 0
+
+
 def validate_item(raw, n, source_ids):
     errs = []
     if not isinstance(raw, dict):
@@ -1251,6 +1312,10 @@ def build_parser():
     g = sp.add_mutually_exclusive_group(required=True)
     g.add_argument("--sha256")
     g.add_argument("--origin")
+
+    sp = add("inbox", cmd_inbox, "list the files waiting in the inbox with their sha256 and whether each was "
+             "already taken in; renames any file whose name has characters other than letters, digits, . - _")
+    sp.add_argument("--inbox", default=None, help="inbox folder (default: inbox/ beside the state directory)")
 
     sp = add("add-items", cmd_add_items, "validate and append questions from a JSON list (all or nothing; duplicates skipped)", (common, dated))
     sp.add_argument("file", help="JSON file: list of items without id/created")

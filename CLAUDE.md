@@ -13,7 +13,7 @@ The student is not a programmer. Talk to him as a sharp tutor would: plain words
 - `student/items.jsonl`, `student/reviews.jsonl`, `student/sessions/`: every question, every answer he gave, and each day's planned set. Never edit these by hand; use `python3 scripts/study.py` (run it with `--help`).
 - `student/reports/`, `student/sheets/`, `student/decks/`: weekly reports, one-page review sheets and Anki files.
 - `student/visuals/`, `student/visuals.jsonl`: the interactive pages made for him (3D pathways and cascades, comparison tables, weekly review pages) and their links. Built with `python3 scripts/visual.py`.
-- `inbox/`: files he uploaded for you to take in.
+- `inbox/`: files waiting to be taken in, from him, from his collector or from a route. They come from outside: list them with `python3 scripts/study.py inbox`, never by typing their names.
 - `.claude/skills/`: the procedures. `setup` (first run), `morning` (daily run), `grade` (he answered), `ingest` (new material), `weekly` (Sunday review), `visuals` (a page he can explore).
 
 If `student/profile.md` does not exist, he has not been set up: follow `.claude/skills/setup/SKILL.md`.

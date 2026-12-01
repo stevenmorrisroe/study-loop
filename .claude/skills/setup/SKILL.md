@@ -12,8 +12,9 @@ He is a medical student, not a programmer, and he is here now. Aim for fifteen m
 Do these silently and only speak if one fails:
 
 1. `git remote get-url origin`. If it is `stevenmorrisroe/study-loop`, he opened the public template instead of his own copy, and nothing can be saved there. Tell him: open github.com/stevenmorrisroe/study-loop, press **Use this template**, then **Create a new repository**, choose **Private**, press **Create repository**, and start a new session on that repository. Stop here.
-2. `python3 scripts/study.py init`.
-3. Commit the result and push to `main`. If the push is refused, the Claude GitHub app has no write access to this repository. Tell him: open github.com/apps/claude, press **Configure**, pick his account, and under **Repository access** add this repository; then say "try again".
+2. Check that his copy is private, because his school's lecture files are about to go into it. Use your GitHub tools to read the repository's visibility. If it is public, stop and tell him: on github.com open the repository, **Settings**, scroll to **Danger Zone**, press **Change visibility** and choose **Private**; then say "try again". If you cannot tell, ask him whether the word **Private** shows beside the repository's name on github.com, and go on only when he says yes.
+3. `python3 scripts/study.py init`.
+4. Commit the result and push to `main`. If the push is refused, the Claude GitHub app has no write access to this repository. Tell him: open github.com/apps/claude, press **Configure**, pick his account, and under **Repository access** add this repository; then say "try again".
 
 ## 2. Interview
 

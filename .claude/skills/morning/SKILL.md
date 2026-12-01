@@ -17,6 +17,14 @@ Nobody is watching. Do not ask and wait; take the defaults below and report what
 
 Follow `.claude/skills/ingest/SKILL.md` (at most 3 documents). If nothing is new, move on.
 
+Then check whether material is going missing. Read `student/course-map.md` if it exists. If lectures dated in the last four days are marked `missing`, or no new document has arrived by any route for seven days while his block is running, put one line in the brief that names the lectures and the one thing that brings them in, taken from `sources.routes`:
+
+- a `collector` route: "Nothing new from <site> since <day>. When you are next at your computer, run your Study Loop collector." If he has lost the prompt, he can say "collector" in any session and get it again (`docs/collector.md`).
+- a `canvas` route whose token was refused: the renewal steps are his (`docs/canvas.md`).
+- otherwise: he can upload them to the inbox.
+
+Say it at most once every three days (keep the day you last said it in `config.json` as `sources.last_reminder`), and never when an exam is tomorrow.
+
 ## 3. Calendar
 
 If `sources.calendar` is set, read the next 21 days from that calendar with the Calendar connector (or `python3 scripts/study.py ical URL` when `sources.ical_url` is set and reachable).
@@ -31,7 +39,7 @@ If `sources.calendar` is set, read the next 21 days from that calendar with the 
 Adjust only in these cases:
 
 - **Today's set is already planned and he has answered all of it.** No quiz and no notification. The message is three lines: today is done, where he stands, and that he can say "more questions" if he wants them. Say nothing about the run itself (notifications, saving, what you checked).
-- **No questions exist at all.** Skip the quiz. The message is a short note on how to add material (drop slides in his Drive folder, or upload to the inbox) and nothing else.
+- **No questions exist at all.** Skip the quiz. The message is a short note on how to get material in, by the routes he set up (`sources.routes`: save into his Drive folder, run his collector) or by uploading to the inbox, and nothing else.
 - **He has not answered for three days or more.** Use `plan-session --force --new 3 --review 5` so the set is small, and ask in one line whether a different time of day or fewer questions would suit him. Never scold and never mention a broken streak.
 - **An exam is 7 days away or closer.** The planner already weights that exam's topics. Add one line with the days left and the share of that exam's questions he has answered correctly at least once (from `stats`).
 - **An exam is exactly 3 days away.** After today's set, add a mock block: 20 questions from that exam's topics, mixed, the ones he has missed most first (`stats --json` lists them), presented as one timed block ("30 minutes, no notes").

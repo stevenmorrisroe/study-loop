@@ -1,11 +1,11 @@
 ---
 name: setup
-description: First-time setup of Study Loop for a student. Interviews him, connects his material, writes his profile, gives him a first quiz and creates the daily and weekly schedules. Use when the student says "set me up", pastes the setup line from the README, or when student/profile.md does not exist.
+description: First-time setup of Study Loop for a student. Interviews him, asks where his lecture material lives and fetches what it can reach, writes his profile, gives him a first quiz and creates the daily and weekly schedules. Use when the student says "set me up", pastes the setup line from the README, or when student/profile.md does not exist.
 ---
 
 # Set him up
 
-He is a medical student, not a programmer, and he is here now. Aim for ten minutes. Ask one thing at a time, offer choices where you can, and never show him a command or a file path. If he already answered something, don't ask it again.
+He is a medical student, not a programmer, and he is here now. Aim for fifteen minutes. Ask one thing at a time, offer choices where you can, and never show him a command or a file path. If he already answered something, don't ask it again.
 
 ## 1. Check the ground
 
@@ -28,23 +28,22 @@ Say in two sentences what this is: every morning a short quiz built from his own
 7. Whether he wants a notification on his phone when the quiz is ready. It comes from the Claude app, so he needs the app installed, signed in and allowed to send notifications. Default yes.
 8. Anything about how he learns that a tutor should know. One free answer; skip is fine.
 
-## 3. Connect his material
+## 3. Find his material
 
-Explain that questions come only from what he gives it. Offer the inputs in this order and set up each one he wants:
+Questions come only from his own course material, so this step decides how good everything after it is. The aim is that by the end of this session some lectures are in, and new ones keep arriving without him moving files. Read `.claude/skills/setup/sources.md` before you start; it has every route and the exact steps.
 
-**Google Drive folder (recommended).** Check whether you have a Google Drive connector in this session.
-- If you do: ask him to make a folder in Drive named **Study Loop** and drop this week's lecture slides into it. Find it with the connector and store its id as `sources.drive_folder_id`.
-- If you don't: tell him to open claude.ai/customize/connectors, press **Connect** next to Google Drive (and Google Calendar if he wants exams picked up from his school calendar), then come back and start a new session saying "continue setup". Meanwhile carry on with the inbox so he gets a quiz today.
+1. **Ask where it lives.** "Where do your lecture slides come from?" Offer: Canvas; Blackboard, Brightspace or Moodle; a Google Drive or OneDrive folder; the school's own website; email from faculty; somewhere else. Then one follow-up in a single message: are lectures recorded (and where), and does he already keep any of it in Drive or on his computer? Keep his answer in his own words as `sources.described`.
+2. **Look at what you can reach.** Which connectors are connected, and whether this session can drive a browser or his computer (`sources.md`, "What you can reach from here"). Do this silently.
+3. **Set up a route for every place he named**, the first one in `sources.md` that can work. Do the reaching yourself: search, list and show him what you found ("I found 31 lecture files in three folders") instead of asking him to gather things. If a route needs a minute of clicking from him (connecting Drive, making a Canvas token, allowing a website), give him the steps and carry on with another route meanwhile, so he is never waiting on a quiz.
+4. **Pull now.** Show him what you found by course or folder with counts and ask one question: "Take all of these in?" Then follow `.claude/skills/ingest/SKILL.md`: the lectures for his nearest exam first, up to five in this session, and tell him the rest come in over the next mornings.
+5. **Calendar.** If he wants exam dates picked up by themselves and has Google Calendar connected: in Canvas he opens **Calendar**, presses **Calendar Feed** at the bottom of the right-hand sidebar and copies the link (other course sites have a similar "subscribe" or "export calendar" link); in Google Calendar he presses **+** beside "Other calendars", chooses **From URL**, pastes and presses **Add calendar**. Store the calendar's name as `sources.calendar`. Google refreshes these feeds about once a day.
+6. **Say what happens from here**: what now arrives by itself, and what needs him and how often.
 
-**Upload here.** He can add files without Drive: on github.com, in this repository, open the `inbox` folder, press **Add file**, then **Upload files**, drag the slides in and press **Commit changes**. Mention it once as the fallback.
-
-**School calendar.** If he wants exams picked up automatically: in Canvas, open **Calendar**, press **Calendar Feed** at the bottom of the right-hand sidebar and copy the link; in Google Calendar press **+** beside "Other calendars", choose **From URL**, paste and press **Add calendar**. Store the calendar's name as `sources.calendar`. Google refreshes these feeds about once a day.
-
-**Canvas, direct (optional, later).** Only if he asks for lectures to be pulled without him moving files. It takes about five minutes of clicking, his school may have switched it off, and the token must be renewed every month. Follow `docs/canvas.md` with him. Do not start this in the first session unless he asks.
+If nothing can be reached today (he is on his phone, nothing is connected, the site needs the collector), take whatever he can upload to the inbox now: on github.com, in this repository, open the `inbox` folder, press **Add file**, then **Upload files**, drag the slides in and press **Commit changes**. Photos of slides count. Leave him with the one thing to do at his computer.
 
 ## 4. Write his files
 
-- `student/config.json`: keep what `init` wrote and set `timezone`, `daily_new` (about 60% of his daily number), `daily_review_cap` (his daily number), `study_time` (`"06:30"`), `exams` (each with `id`, `name`, `date`, `topics`), `nudge` (`push` or `none`), and `sources`.
+- `student/config.json`: keep what `init` wrote and set `timezone`, `daily_new` (about 60% of his daily number), `daily_review_cap` (his daily number), `study_time` (`"06:30"`), `exams` (each with `id`, `name`, `date`, `topics`), `nudge` (`push` or `none`), and `sources`: `described`, `calendar` if set, and `routes`, the list of route entries exactly as `sources.md` gives them.
 - `student/profile.md`:
 
 ```markdown
@@ -63,7 +62,7 @@ Commit and push to `main`.
 
 ## 5. First quiz, now
 
-If he has put material in Drive or the inbox, follow `.claude/skills/ingest/SKILL.md` on one lecture and ask him five questions from it right away (save the planned set before you post the questions, so nothing is left unsaved when your message ends), then grade them with `.claude/skills/grade/SKILL.md`. This shows him the whole loop in the first session. If he has no material to hand, skip this and tell him the first quiz arrives the morning after he adds some.
+If step 3 brought in any lecture, ask him five questions from it right away (save the planned set before you post the questions, so nothing is left unsaved when your message ends), then grade them with `.claude/skills/grade/SKILL.md`. This shows him the whole loop in the first session. If he has no material to hand, skip this and tell him the first quiz arrives the morning after he adds some.
 
 ## 6. Create the schedules
 
@@ -112,7 +111,7 @@ Tell him, in five short lines:
 
 1. Where quizzes appear: the Claude app, Code tab, a new session each morning titled "Quiz" and the date. The one you just started as the proof is there now; he can answer it or leave it. The session called "Study Loop scheduler" is what starts them, so he should leave it alone and not delete it.
 2. How to answer: reply in that session, in any form.
-3. How to add material: drop slides into the Study Loop folder.
+3. Where his material comes from now: what arrives by itself, and the one thing that needs him if there is one (running the collector, renewing a Canvas token next month). Anything else can always be uploaded to the inbox.
 4. He can say things like "fewer questions", "move it to 7 am", "explain this lecture", "I have an exam on the 18th" in any session here and it will adjust.
 5. Never put real patient details here.
 

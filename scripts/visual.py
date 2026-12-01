@@ -9,7 +9,7 @@ The templates hold all the design and code; the data holds all the medicine.
   visual.py kinds                       list the kinds
   visual.py schema --kind KIND          the data format, with a minimal example
   visual.py build --kind KIND --data FILE.json --out FILE.html
-  visual.py record --kind KIND --title T --topic TOPIC --data PATH --url URL
+  visual.py record --kind KIND --topic TOPIC --data PATH --url URL
   visual.py list [--json]               what has been made, newest first
 
 Standard library only; runs on Python 3.9+. Output is byte-for-byte
@@ -36,16 +36,12 @@ TEMPLATES = SCRIPT_DIR.parent / "visuals" / "templates"
 MAX_DATA_BYTES = 100 * 1024
 MAX_PAGE_BYTES = 250 * 1024
 MAX_ERRORS = 25
-ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
-DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}\Z")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
 THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
-ALLOWED_SCRIPT_PREFIXES = (
-    "https://cdnjs.cloudflare.com/ajax/libs/",
-    "https://cdn.jsdelivr.net/npm/",
-    "https://unpkg.com/",
-    "https://cdn.tailwindcss.com/",
-    "https://code.jquery.com/",
-)
+# The hash cdnjs publishes for that exact file. A changed file is refused by the browser and the page
+# falls back to its list view.
+THREE_SRI = "sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ=="
 RECORD_HOSTS = ("claude.ai", "github.com")
 ACCENTS = ("teal", "indigo", "plum")
 NEPHRON_SEGMENTS = (
@@ -747,7 +743,8 @@ def render(kind, clean):
         parts.append("matrix.js")
     parts.append(kind + ".js")
     js = "(function () {\n'use strict';\n" + "\n".join(read_template(p) for p in parts) + "\n})();\n"
-    libs = ('<script id="three-js" src="%s" async></script>' % THREE_URL) if info["three"] else ""
+    libs = ('<script id="three-js" src="%s" integrity="%s" crossorigin="anonymous" async></script>'
+            % (THREE_URL, THREE_SRI)) if info["three"] else ""
     values = {
         "TITLE": page_title(clean["title"]),
         "CSS": css,
@@ -865,9 +862,6 @@ def cmd_build(args, out):
 def cmd_record(args, out):
     root = study.need_root(args)
     cfg = study.load_config(root)
-    title = " ".join(args.title.split())
-    if not title or len(title) > 80:
-        raise UserError("--title must be 1 to 80 characters")
     if not study.TOPIC_RE.match(args.topic):
         raise UserError("--topic must be a lowercase slug such as 'renal', got %r" % args.topic)
     url = check_url(args.url)
@@ -885,7 +879,7 @@ def cmd_record(args, out):
     rec = {
         "date": study.day_of(args, cfg).isoformat(),
         "kind": args.kind,
-        "title": title,
+        "title": " ".join(clean["title"].split()),
         "topic": args.topic,
         "data": rel,
         "html": html_rel if html_rel and (root / html_rel).is_file() else "",
@@ -939,9 +933,8 @@ def build_parser():
     sp.add_argument("--out", required=True, help="the .html file to write")
     sp = add("record", cmd_record, "add a published page to visuals.jsonl")
     sp.add_argument("--kind", required=True, choices=sorted(KINDS))
-    sp.add_argument("--title", required=True)
     sp.add_argument("--topic", required=True, help="lowercase slug, e.g. renal")
-    sp.add_argument("--data", required=True, help="the data file, e.g. student/visuals/2026-12-06-nephron.json")
+    sp.add_argument("--data", required=True, help="the data file, e.g. student/visuals/2026-12-06-nephron.json (its title is recorded)")
     sp.add_argument("--url", required=True, help="the artifact link (https://claude.ai/...) or GitHub link")
     sp.add_argument("--date", type=study.date_arg, help="the day to record (default: today in config timezone)")
     add("list", cmd_list, "what has been made, newest first")

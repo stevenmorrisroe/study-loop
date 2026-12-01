@@ -46,10 +46,10 @@ DEFAULT_CONFIG = {
 }
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_ROOT = SCRIPT_DIR.parent / "student"
-SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
-TOPIC_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
-DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-SHA_RE = re.compile(r"^[0-9a-f]{64}$")
+SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*\Z")
+TOPIC_RE = re.compile(r"^[a-z0-9][a-z0-9-]*\Z")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
+SHA_RE = re.compile(r"^[0-9a-f]{64}\Z")
 ITEM_FIELDS_REQUIRED = ("source_id", "topic", "kind", "prompt", "answer", "explanation")
 ITEM_FIELDS_ALLOWED = set(ITEM_FIELDS_REQUIRED) | {"cite", "tags", "options"}
 ICAL_MAX_BYTES = 20 * 1024 * 1024
@@ -112,7 +112,8 @@ def read_jsonl(path):
         text = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as e:
         raise UserError("cannot read %s: %s" % (path, e))
-    for n, line in enumerate(text.splitlines(), 1):
+    # Split on "\n" only: splitlines() also breaks on U+2028, U+2029 and U+0085, which may sit inside a value.
+    for n, line in enumerate(text.split("\n"), 1):
         if not line.strip():
             continue
         try:

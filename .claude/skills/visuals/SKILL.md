@@ -72,10 +72,10 @@ Without such a tool:
 ## 6. Record and save
 
 ```
-python3 scripts/visual.py record --kind <kind> --title "<the page title>" --topic <slug, e.g. renal> --data student/visuals/<file>.json --url <link>
+python3 scripts/visual.py record --kind <kind> --topic <slug, e.g. renal> --data student/visuals/<file>.json --url '<link>'
 ```
 
-This appends to `student/visuals.jsonl`. Then commit `student/visuals/` and `student/visuals.jsonl` and push as `CLAUDE.md` describes.
+This appends to `student/visuals.jsonl`; the title is read from the data file. Words from the sources never go on a command line: the file name and the topic are slugs you write yourself from lowercase letters, digits and dashes, and the link goes in single quotes. Then commit `student/visuals/` and `student/visuals.jsonl` and push as `CLAUDE.md` describes.
 
 ## 7. Reply
 

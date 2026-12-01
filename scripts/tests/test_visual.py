@@ -344,11 +344,14 @@ class Hosts(BuildCase):
             for url in urls:
                 if url == SVG_NS:
                     continue
-                self.assertTrue(url.startswith(visual.ALLOWED_SCRIPT_PREFIXES), "%s: %s" % (kind, url))
-                self.assertTrue(re.search(r"/r\d+/|@\d+\.\d+\.\d+/|/\d+\.\d+\.\d+/", url), "%s: unpinned %s" % (kind, url))
+                self.assertEqual(url, visual.THREE_URL, "%s loads something else" % kind)
             srcs = re.findall(r"""<script[^>]*\ssrc=["']([^"']+)""", page)
             if visual.KINDS[kind]["three"]:
                 self.assertEqual(srcs, [visual.THREE_URL])
+                # The library is pinned by content as well as by version.
+                tag = re.search(r"<script[^>]*\ssrc=[^>]*>", page).group(0)
+                self.assertRegex(tag, r'\sintegrity="sha512-[A-Za-z0-9+/]{86}=="')
+                self.assertIn(' crossorigin="anonymous"', tag)
             else:
                 self.assertEqual(srcs, [])
             for banned in ("<iframe", "<link", "<img", "fetch(", "XMLHttpRequest", "WebSocket", "import(", "src=\"//", "@import"):
@@ -388,22 +391,25 @@ class RecordAndList(StateCase):
     def visual(self, *argv):
         return run_cli(visual.main, [argv[0], "--root", self.root] + list(argv[1:]))
 
-    def data_file(self, name):
+    def data_file(self, name, title="Loop or thiazide"):
         src = sorted(EXAMPLES.glob("compare-*.json"))[0]
         os.makedirs(self.path("visuals"), exist_ok=True)
         dest = self.path("visuals", name)
-        shutil.copy(str(src), dest)
+        data = json.loads(src.read_text(encoding="utf-8"))
+        data["title"] = title
+        with open(dest, "w", encoding="utf-8") as f:
+            json.dump(data, f)
         return dest
 
     def test_round_trip_newest_first(self):
         first = self.data_file("2026-11-30-diuretics.json")
         rc, _, err = run_cli(visual.main, ["build", "--kind", "compare", "--data", first, "--out", first[:-5] + ".html"])
         self.assertEqual(rc, 0, err)
-        rc, _, err = self.visual("record", "--kind", "compare", "--title", "Loop or thiazide", "--topic", "renal",
+        rc, _, err = self.visual("record", "--kind", "compare", "--topic", "renal",
                                  "--data", first, "--url", "https://claude.ai/artifact/abc123", "--date", "2026-11-30")
         self.assertEqual(rc, 0, err)
-        self.data_file("2026-12-02-again.json")
-        rc, _, err = self.visual("record", "--kind", "compare", "--title", "Second", "--topic", "renal",
+        self.data_file("2026-12-02-again.json", title="Second")
+        rc, _, err = self.visual("record", "--kind", "compare", "--topic", "renal",
                                  "--data", "visuals/2026-12-02-again.json",
                                  "--url", "https://github.com/owner/repo/blob/main/student/visuals/x.html", "--date", "2026-12-02")
         self.assertEqual(rc, 0, err)
@@ -418,15 +424,44 @@ class RecordAndList(StateCase):
         rc, out, _ = self.visual("list")
         self.assertIn("Loop or thiazide", out)
         # The same link twice is one record.
-        rc, out, _ = self.visual("record", "--kind", "compare", "--title", "Loop or thiazide", "--topic", "renal",
+        rc, out, _ = self.visual("record", "--kind", "compare", "--topic", "renal",
                                  "--data", first, "--url", "https://claude.ai/artifact/abc123")
         self.assertEqual(rc, 0)
         self.assertIn("already recorded", out)
         self.assertEqual(len(self.read("visuals.jsonl").splitlines()), 2)
 
+    def test_the_title_comes_from_the_data_not_the_command_line(self):
+        # A title is words from course material; it must never have to pass through a shell.
+        good = self.data_file("2026-11-30-diuretics.json", title="Renal $(touch x) `id`")
+        rc, _, err = self.visual("record", "--kind", "compare", "--title", "T", "--topic", "renal",
+                                 "--data", good, "--url", "https://claude.ai/artifact/x")
+        self.assertEqual(rc, 2, "record still takes --title")
+        rc, _, err = self.visual("record", "--kind", "compare", "--topic", "renal",
+                                 "--data", good, "--url", "https://claude.ai/artifact/x")
+        self.assertEqual(rc, 0, err)
+        rc, out, _ = self.visual("list", "--json")
+        self.assertEqual([r["title"] for r in json.loads(out)], ["Renal $(touch x) `id`"])
+
+    def test_a_topic_ending_in_a_line_break_is_refused(self):
+        good = self.data_file("2026-11-30-diuretics.json")
+        rc, _, err = self.visual("record", "--kind", "compare", "--topic", "renal\n",
+                                 "--data", good, "--url", "https://claude.ai/artifact/x")
+        self.assertEqual(rc, 1)
+        self.assertIn("--topic", err)
+        self.assertFalse(os.path.exists(self.path("visuals.jsonl")))
+
+    def test_a_line_separator_in_a_file_name_does_not_break_the_ledger(self):
+        odd = self.data_file("a b\u0085c.json")
+        rc, _, err = self.visual("record", "--kind", "compare", "--topic", "renal",
+                                 "--data", odd, "--url", "https://claude.ai/artifact/x")
+        self.assertEqual(rc, 0, err)
+        rc, out, err = self.visual("list", "--json")
+        self.assertEqual(rc, 0, err)
+        self.assertEqual([r["data"] for r in json.loads(out)], ["visuals/a b\u0085c.json"])
+
     def test_record_rejects_bad_input(self):
         good = self.data_file("2026-11-30-diuretics.json")
-        base = ["record", "--kind", "compare", "--title", "T", "--topic", "renal"]
+        base = ["record", "--kind", "compare", "--topic", "renal"]
         for url in ("http://claude.ai/artifact/x", "https://evil.example/x", "https://claude.ai.evil.example/x",
                     "https://user@claude.ai/x", "javascript:alert(1)", "https://claude.ai:8443/x"):
             rc, _, err = self.visual(*(base + ["--data", good, "--url", url]))
@@ -437,7 +472,7 @@ class RecordAndList(StateCase):
         rc, _, err = self.visual(*(base + ["--data", outside, "--url", "https://claude.ai/artifact/x"]))
         self.assertEqual(rc, 1)
         self.assertIn("inside the study folder", err)
-        rc, _, err = self.visual("record", "--kind", "pathway", "--title", "T", "--topic", "renal",
+        rc, _, err = self.visual("record", "--kind", "pathway", "--topic", "renal",
                                  "--data", good, "--url", "https://claude.ai/artifact/x")
         self.assertEqual(rc, 1)
         self.assertIn("not valid pathway data", err)

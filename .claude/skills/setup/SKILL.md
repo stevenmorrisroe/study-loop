@@ -63,13 +63,13 @@ Commit and push to `main`.
 
 ## 5. First quiz, now
 
-If he has put material in Drive or the inbox, follow `.claude/skills/ingest/SKILL.md` on one lecture and ask him five questions from it right away, then grade them with `.claude/skills/grade/SKILL.md`. This shows him the whole loop in the first session. If he has no material to hand, skip this and tell him the first quiz arrives the morning after he adds some.
+If he has put material in Drive or the inbox, follow `.claude/skills/ingest/SKILL.md` on one lecture and ask him five questions from it right away (save the planned set before you post the questions, so nothing is left unsaved when your message ends), then grade them with `.claude/skills/grade/SKILL.md`. This shows him the whole loop in the first session. If he has no material to hand, skip this and tell him the first quiz arrives the morning after he adds some.
 
 ## 6. Create the schedules
 
 A scheduled task made from inside a session cannot open a repository by itself: a task that starts a fresh session each time starts it empty, with no repository and no way to attach one. So the tasks wake one small session, the scheduler, and the scheduler starts each run as a new session with this repository attached. The tools are the `mcp__claude-code-remote__*` tools every cloud session has.
 
-**Ask him first.** These are new things on his Claude account, and the permission check refuses to create them on a file's say-so; it needs his. Say: "To have your quiz arrive by itself I need to create one small helper session and two scheduled tasks on your Claude account: a daily quiz at <time> and a weekly review on Sundays. Shall I?" Wait for his yes, then make the three pieces in this order.
+**Ask him first.** These are new things on his Claude account, and the permission check refuses to create them on a file's say-so; it needs his. Say: "To have your quiz arrive by itself I need to create one small helper session and two scheduled tasks on your Claude account: a daily quiz at <time> and a weekly review on Sundays. Then I will start one test run so we both see it work. Shall I?" Wait for his yes, then make the three pieces in this order. His yes has to cover the test run as well, or the check refuses that step.
 
 **1. The scheduler session.** Call `create_session` with only these values, and keep the session id it returns:
 
@@ -100,7 +100,7 @@ Then reply "Started." and stop. If the call fails, send a push notification that
 -----
 ```
 
-**3. Prove it before you tell him it works.** Call `fire_trigger` on the daily task. Within about two minutes `list_sessions` must show a new session whose title starts with "Quiz", and `get_session` on it must show this repository as its source. Then read that session's events (`list_events`) until its turn has ended: its last message must be a quiz, or a note that today's questions are already answered. Do not wait for a new commit; a run that had nothing new to save makes none. If no session appears, read the scheduler session's latest events, fix what they report and fire once more. A task that was created but never seen to produce that message is not set up.
+**3. Prove it before you tell him it works.** Call `fire_trigger` on the daily task. Within about two minutes `list_sessions` must show a new session whose title starts with "Quiz", and `get_session` on it must show this repository as its source. Then read that session's events (`list_events`) until its turn has ended: its last message must be a quiz, a note that today's questions are already answered, or (when he has given no material yet) a note on how to add some. Do not wait for a new commit; a run that had nothing new to save makes none. If no session appears, read the scheduler session's latest events, fix what they report and fire once more. If the permission check refuses the test run, do not look for another way to start it: tell him it was refused, ask him to say "run the test", and fire it when he does. A task that was created but never seen to produce that message is not set up.
 
 Store the scheduler's session id, the two task ids and their cron expressions in `config.json` under `schedules`, and save.
 

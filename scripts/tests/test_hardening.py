@@ -1,5 +1,6 @@
 """Regression tests for the security review of 2026-11-30: hostile files, redirects and feeds."""
 
+import hashlib
 import os
 import tempfile
 import threading
@@ -155,6 +156,71 @@ class AnkiOutPath(StateCase):
         self.assertFalse(os.path.exists(outside))
         rc, _, err = self.study("anki-export", "--out", "decks/all.txt", "--only", "all")
         self.assertEqual(rc, 0, err)
+
+
+class InboxNames(StateCase):
+    """File names in the inbox come from course sites and uploads; none may reach a shell as written."""
+
+    SAFE = r"^[A-Za-z0-9][A-Za-z0-9._-]*$"
+
+    def setUp(self):
+        super().setUp()
+        self.inbox = os.path.join(self.tmp, "inbox")
+        os.mkdir(self.inbox)
+
+    def put(self, name, data=b"x"):
+        with open(os.path.join(self.inbox, name), "wb") as f:
+            f.write(data)
+
+    def test_hostile_names_are_renamed_and_listed_with_hashes(self):
+        self.put("README.md", b"readme")
+        self.put(".gitkeep", b"")
+        self.put("Renal 03 - Diuretics.pdf", b"lecture three")
+        self.put("$(touch pwned).pdf", b"dollar")
+        self.put("a;b'c\"d`e.PPTX", b"quotes")
+        self.put("-rf.docx", b"dash")
+        rows = self.study_json("inbox")
+        names = [r["name"] for r in rows]
+        self.assertEqual(len(rows), 4)
+        for n in names:
+            self.assertRegex(n, self.SAFE)
+        self.assertEqual(sorted(os.listdir(self.inbox)), sorted(names + ["README.md", ".gitkeep"]))
+        self.assertIn("Renal-03-Diuretics.pdf", names)
+        self.assertIn("touch-pwned.pdf", names)
+        self.assertIn("a-b-c-d-e.pptx", names)
+        self.assertIn("rf.docx", names)
+        by = dict((r["name"], r) for r in rows)
+        self.assertEqual(by["touch-pwned.pdf"]["sha256"], hashlib.sha256(b"dollar").hexdigest())
+        self.assertTrue(by["touch-pwned.pdf"]["renamed"])
+        self.assertTrue(all(r["seen"] is None for r in rows))
+
+    def test_two_names_that_clean_to_the_same_name_both_survive(self):
+        self.put("week 1.pdf", b"one")
+        self.put("week;1.pdf", b"two")
+        self.put("week-1.pdf", b"three")
+        rows = self.study_json("inbox")
+        self.assertEqual(len(set(r["name"] for r in rows)), 3)
+        self.assertEqual(sorted(r["sha256"] for r in rows),
+                         sorted(hashlib.sha256(b).hexdigest() for b in (b"one", b"two", b"three")))
+
+    def test_a_file_already_taken_in_is_marked_seen(self):
+        self.put("Renal 01.pdf", b"gfr lecture")
+        sha = hashlib.sha256(b"gfr lecture").hexdigest()
+        rc, _, err = self.study("add-source", "--id", "renal-01-gfr", "--title", "GFR", "--topic", "renal",
+                                "--origin", "drive:abc", "--sha256", sha, "--digest", "sources/renal-01-gfr.md")
+        self.assertEqual(rc, 0, err)
+        rows = self.study_json("inbox")
+        self.assertEqual(rows[0]["seen"], "renal-01-gfr")
+
+    def test_links_are_not_followed_and_a_missing_inbox_is_an_error(self):
+        outside = os.path.join(self.tmp, "secret.txt")
+        with open(outside, "w") as f:
+            f.write("secret")
+        os.symlink(outside, os.path.join(self.inbox, "link.pdf"))
+        self.assertEqual(self.study_json("inbox"), [])
+        rc, _, err = self.study("inbox", "--inbox", os.path.join(self.tmp, "nowhere"))
+        self.assertEqual(rc, 1)
+        self.assertIn("inbox", err)
 
 
 if __name__ == "__main__":

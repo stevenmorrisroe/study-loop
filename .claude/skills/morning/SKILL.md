@@ -27,7 +27,7 @@ Say it at most once every three days (keep the day you last said it in `config.j
 
 ## 3. Calendar
 
-If `sources.calendar` is set, read the next 21 days from that calendar with the Calendar connector (or `python3 scripts/study.py ical URL` when `sources.ical_url` is set and reachable).
+If `sources.calendar` is set, read the next 21 days from that calendar with the Calendar connector.
 
 - An event that is plainly an exam (its title has exam, midterm, final, shelf, NBME, practical, OSCE or quiz) and is not yet in `config.json` under `exams`: add it with its date, and with `topics` set to the topic slugs you can match from its title. If you cannot tell which topics it covers, add it with an empty list and ask him in the brief.
 - Do not remove or move an exam he entered himself. If the calendar disagrees with it, say so in the brief.

@@ -53,11 +53,11 @@ For a course site that needs no login:
 
 1. Try to read it (your web fetch tool, then `curl -sSL`). If it works, go to step 3.
 2. If the proxy refuses, the site has to be allowed once. Tell him: at claude.ai/code on a computer, on the new-session screen, press the first control under the message box; under **Cloud** hover over the environment the schedules use (usually **Default**) and press the settings icon; under **Network access** choose **Limited** if it is not already chosen and add the site's address on its own line (for example `medschool.example.edu`); save. New sessions can read it; this one cannot, so use another route today.
-3. Store `{"kind": "web", "name": "Course site", "url": "https://..."}`. Only that page, the pages it links to on the same site, and files they link to are ever read.
+3. Store `{"kind": "web", "name": "Course site", "url": "https://..."}`. Only that page, the pages it links to on exactly that host, and files on that host are ever read. Do not use this route for his Canvas address or any site he signs in to.
 
 ## Mail
 
-Only if he says faculty send files by email, and only after he agrees to it in those words: "May I search your mail for lecture files sent by your school?" Search for attachments from his school's address domain, newest first, and read nothing else. Store `{"kind": "mail", "name": "Faculty email", "query": "from:(school.edu) has:attachment"}`. Never copy the text of a message into this repository; only the attached course files are taken in.
+Only if he says faculty send files by email, and only after he agrees to it in those words: "May I search your mail for lecture files sent by your lecturers?" A school's address domain also sends him things that are nobody's business (the registrar, health services, financial aid, classmates), so never search the whole domain. Ask who sends the lectures (the lecturers' addresses, or the course mailing list) and build the search from those senders and from document types: `from:(dr.a@school.edu OR renal-course@school.edu) filename:(pdf OR pptx OR docx)`. Show him the five newest results by sender and file name, and store the search only when he says it is right: `{"kind": "mail", "name": "Lecturer email", "query": "..."}`. Never copy the text of a message into this repository; only the attached course files are taken in.
 
 ## Other connectors
 

@@ -1,6 +1,6 @@
 ---
 name: weekly
-description: The weekly scheduled review. Finds the student's weak spots from the week's answers, writes a report and a one-page review sheet, makes an Anki file of what he missed, adds targeted questions and plans next week. Use when a scheduled run says to do the weekly review, or when the student asks how he is doing or what to focus on.
+description: The weekly scheduled review. Finds the student's weak spots from the week's answers, writes a report and a one-page review sheet, publishes them as pages he can explore, makes an Anki file of what he missed, adds targeted questions and plans next week. Use when a scheduled run says to do the weekly review, or when the student asks how he is doing or what to focus on.
 ---
 
 # Weekly review
@@ -29,9 +29,12 @@ Name at most three. Each needs evidence: the questions and his own wrong answers
 ## 3. Make the assets
 
 1. **Review sheet** for the weakest pattern: `student/sheets/<date>-<slug>.md`, one screen long. A comparison table for confusable pairs, a decision rule for multi-step reasoning, or a worked example. Built from his sources, with slides cited.
-2. **Targeted questions:** 5 to 10 new questions on the patterns from step 2, tagged `remediation`, following `.claude/skills/ingest/question-standard.md`, added with `add-items`. Different angles from the ones he missed, not rewordings.
-3. **Anki file**, if `profile.md` says he uses Anki: `python3 scripts/study.py anki-export --only missed --out decks/<date>-missed.txt --deck "Study Loop::Missed"`.
-4. **Clean-up:** retire any question he flagged during the week that was not dealt with.
+2. **Pages he can open** (follow `.claude/skills/visuals/SKILL.md` for both; do this after step 5, when the report's numbers exist):
+   - the week's **review page**, kind `sheet`: the headline numbers, what to fix with his own wrong answers, the review sheet's table or rule, the by-topic numbers, exam countdowns, and flip cards of the questions he missed. One every week he answered anything.
+   - one **explorable page** for the weakest pattern when it has a shape: `pathway` for a place on a route (where along the nephron, which step of a sequence), `network` for a cascade or a branching structure, `compare` for look-alikes. Skip it when the pattern has no shape, or when a page on it already exists (`python3 scripts/visual.py list`); link the existing one.
+3. **Targeted questions:** 5 to 10 new questions on the patterns from step 2, tagged `remediation`, following `.claude/skills/ingest/question-standard.md`, added with `add-items`. Different angles from the ones he missed, not rewordings.
+4. **Anki file**, if `profile.md` says he uses Anki: `python3 scripts/study.py anki-export --only missed --out decks/<date>-missed.txt --deck "Study Loop::Missed"`.
+5. **Clean-up:** retire any question he flagged during the week that was not dealt with.
 
 ## 4. Plan next week
 
@@ -73,10 +76,9 @@ Unless `config.json` has `nudge` set to `none`, send one push notification with 
 
 Final message, and nothing after it:
 
-1. The report's first line and "What to fix", in full.
-2. The review sheet, in full, so he can read it without opening a file.
-3. If an Anki file was made: its link `https://github.com/OWNER/REPO/blob/main/student/decks/FILE` (owner and repo from `git remote get-url origin`) and the three steps: open the link and press Download; in Anki choose File, then Import; pick the file and press Import.
-4. What changes next week, one line each.
-5. Anything that needs him.
-
-If you have a tool for publishing a private page (an artifact), also publish the review sheet as one and put its link above the sheet; a page is easier to reread on a phone than a chat message. Skip this without comment if you have no such tool.
+1. The links to this week's pages, each on its own line with four words on what it is ("Your week, to explore: <link>"). If a page could not be published, say so in one line and carry on; the text below stands on its own.
+2. The report's first line and "What to fix", in full.
+3. The review sheet, in full, so he can read it without opening anything.
+4. If an Anki file was made: its link `https://github.com/OWNER/REPO/blob/main/student/decks/FILE` (owner and repo from `git remote get-url origin`) and the three steps: open the link and press Download; in Anki choose File, then Import; pick the file and press Import.
+5. What changes next week, one line each.
+6. Anything that needs him.

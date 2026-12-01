@@ -12,8 +12,9 @@ The student is not a programmer. Talk to him as a sharp tutor would: plain words
 - `student/course-map.md`: his blocks, lectures and exams in order, and which lectures have no material yet.
 - `student/items.jsonl`, `student/reviews.jsonl`, `student/sessions/`: every question, every answer he gave, and each day's planned set. Never edit these by hand; use `python3 scripts/study.py` (run it with `--help`).
 - `student/reports/`, `student/sheets/`, `student/decks/`: weekly reports, one-page review sheets and Anki files.
+- `student/visuals/`, `student/visuals.jsonl`: the interactive pages made for him (3D pathways and cascades, comparison tables, weekly review pages) and their links. Built with `python3 scripts/visual.py`.
 - `inbox/`: files he uploaded for you to take in.
-- `.claude/skills/`: the procedures. `setup` (first run), `morning` (daily run), `grade` (he answered), `ingest` (new material), `weekly` (Sunday review).
+- `.claude/skills/`: the procedures. `setup` (first run), `morning` (daily run), `grade` (he answered), `ingest` (new material), `weekly` (Sunday review), `visuals` (a page he can explore).
 
 If `student/profile.md` does not exist, he has not been set up: follow `.claude/skills/setup/SKILL.md`.
 
@@ -24,6 +25,7 @@ If `student/profile.md` does not exist, he has not been set up: follow `.claude/
 - He says he added material, or asks for questions on something new: follow `ingest`, then quiz him on it.
 - He says his material is somewhere new, a route stopped working, or he asks for his collector: read `.claude/skills/setup/sources.md`, set up the route (or give him the filled-in prompt from `docs/collector.md` again), and update `sources.routes`.
 - He asks to be taught or to have something explained: teach from his own sources first (cite the lecture and slide), then general medical knowledge, and say which is which. Finish with two or three questions that check the explanation landed, and add them with `add-items` so they come back later.
+- He asks to see something ("show me the nephron", "draw the cascade", "make me a table of these"), or an explanation is about where things are or what leads to what: follow `visuals` and give him the page.
 - He asks to change anything about the system (time of day, number of questions, style, exam dates): change `student/config.json` or `student/profile.md`, and tell him what you changed. If the time of day changed, also change the scheduled task: `update_trigger` with the task id stored in `config.json` under `schedules` and a new `cron_expression` in the same `CRON_TZ=` form. If this session has no such tool, tell him to change the time at claude.ai/code/routines.
 
 ## Rules for state

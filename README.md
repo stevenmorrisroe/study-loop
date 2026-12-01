@@ -8,7 +8,7 @@ Every morning Claude reads the lectures you gave it, writes questions from them 
 
 - A Claude Pro plan (or higher).
 - A free GitHub account. This is where your private copy and your study record live.
-- Optional: Google Drive, so you can add lectures by dropping them in a folder.
+- Wherever your lectures already live: Canvas, Blackboard, Google Drive, a course website, email. Setup asks and fetches what it can reach.
 
 ## Start (about ten minutes)
 
@@ -20,12 +20,12 @@ Every morning Claude reads the lectures you gave it, writes questions from them 
    Read SETUP.md and set me up.
    ```
 
-Claude asks about your year, your exams and when you want your quiz, gives you a first one on the spot if you have a lecture to hand, and sets its own schedule. From then on a new session called "Quiz" and the date appears each morning in the Claude app under **Code**, and your phone gets a notification if the app is allowed to send them.
+Claude asks about your year, your exams and when you want your quiz, asks where your lecture slides come from and pulls in what it can reach, gives you a first quiz on the spot, and sets its own schedule. From then on a new session called "Quiz" and the date appears each morning in the Claude app under **Code**, and your phone gets a notification if the app is allowed to send them.
 
 ## Day to day
 
 - **Answer the quiz** by replying in that morning's session, in any form: `1 C, 2 thick ascending limb, 3 skip`.
-- **Add lectures** by dropping slides into your Study Loop folder in Drive (or uploading them to the `inbox` folder here).
+- **Lectures arrive** by the routes you set up: a Drive folder or Canvas is checked every morning by itself; a site with no direct route (Blackboard, Brightspace, Moodle) is fetched by a collector that runs in your own browser. You can always upload a file to the `inbox` folder here.
 - **Change anything** by saying it in any session: "fewer questions", "move it to 7 am", "I have a renal exam on the 18th", "explain yesterday's lecture".
 
 ## Good to know
@@ -35,7 +35,7 @@ Claude asks about your year, your exams and when you want your quiz, gives you a
 - Never put real patient details into it.
 - The scheduled runs use your normal Claude usage: one short run a day and one on Sundays.
 - Setup leaves a session called "Study Loop scheduler" in your list. It is what starts each morning's quiz. Leave it there.
-- Pulling lectures straight from Canvas is optional and depends on your school; see [docs/canvas.md](docs/canvas.md).
+- How lectures are fetched depends on your school: [docs/canvas.md](docs/canvas.md) for Canvas, [docs/collector.md](docs/collector.md) for sites that need your login. Claude never asks for your school password; you stay signed in yourself.
 
 ## How it works
 

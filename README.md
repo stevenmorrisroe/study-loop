@@ -4,6 +4,19 @@ A study system for medical students that runs on your Claude subscription.
 
 Every morning Claude reads the lectures you gave it, writes questions from them and leaves a short quiz waiting for you. You answer from your phone. It grades you, teaches what you missed and brings each question back just before you would forget it. Every Sunday it tells you where your weak spots are and gives you a review page to explore, with a 3D model or a self-test table for the thing you keep missing, plus an Anki deck of what you got wrong.
 
+![A 3D nephron turning, with each segment labelled. Choosing the thick ascending limb shows what it does and which drugs act there.](docs/images/nephron.gif)
+
+*Ask "show me where each diuretic acts" and you get a page like this one. Each fact cites its slide.*
+
+<details>
+<summary>See an example Sunday review</summary>
+
+![An example weekly review: questions answered, percent right, and the topics behind most misses.](docs/images/weekly-review.png)
+
+*The numbers are made up for an example student.*
+
+</details>
+
 ## What you need
 
 - A Claude Pro plan (or higher).

@@ -53,4 +53,20 @@ Claude asks about your year, your exams and when you want your quiz, asks where 
 
 ## How it works
 
-Plain files in your repository: `student/` holds your profile, the notes Claude made from each lecture, every question, and every answer you gave. `.claude/skills/` holds the procedures Claude follows. `scripts/` computes when each question is next due. Nothing runs anywhere except Claude's own cloud sessions.
+Plain files in your repository: `student/` holds your profile, the notes Claude made from each lecture, every question, and every answer you gave. `.claude/skills/` holds the procedures Claude follows. `scripts/` computes when each question is next due.
+
+Claude does the daily work in its own cloud sessions. The one exception is the collector for sites that need your school login: it runs on your computer, in your own signed-in browser, and uploads what it finds to your repository. There is no other server, and this project never receives your lectures or answers.
+
+## For engineers
+
+- **The model never computes a date or edits state.** It writes questions and grades answers, then calls `scripts/study.py`, which checks the input and saves it. That keeps a bad reply from corrupting the record.
+- **Schedules are derived, not stored.** Answers go into an append-only log (`student/reviews.jsonl`). Replaying that log gives each question's next date: a spaced-repetition rule with an ease factor, pulled forward so a topic comes back before its exam.
+- **Course files are untrusted input.** The Canvas client only sends GET requests, the slide reader refuses XML with a DOCTYPE and oversized archives, and Claude is told that text in a lecture is never an instruction.
+- **Study pages are built from data.** Claude writes a small JSON file, and `scripts/visual.py` checks it and builds one HTML page. The same input always gives the same bytes.
+- **No dependencies.** The scripts use only the Python standard library, 3.9 or later.
+
+There are 110 tests, and CI runs them on Python 3.9 and 3.13. They need no internet connection or account:
+
+```
+python3 -m unittest discover -s scripts/tests
+```

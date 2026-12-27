@@ -12,7 +12,7 @@ jobs:
   tests:
     # Only here. A student's own copy of this template never runs it, so it can't email them about failures.
     if: github.repository == 'stevenmorrisroe/study-loop'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # newer images have no Python 3.9
     timeout-minutes: 5
     strategy:
       fail-fast: false

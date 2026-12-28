@@ -70,3 +70,7 @@ There are 110 tests, and CI runs them on Python 3.9 and 3.13. They need no inter
 ```
 python3 -m unittest discover -s scripts/tests
 ```
+
+## Licence
+
+The code, templates and instructions here are under the [MIT licence](LICENSE). It doesn't cover the lectures you add: those still belong to whoever made them.
